@@ -1,0 +1,35 @@
+{
+ "canvas": [
+  64,
+  64
+ ],
+ "facing": "right (enemy_stray faces left)",
+ "draw_order": [
+  "body_witchheart",
+  "head_*",
+  "arm_*",
+  "leg_*"
+ ],
+ "anchors": {
+  "neck_head_bottom": [
+   33,
+   27
+  ],
+  "shoulder_front": [
+   42,
+   31
+  ],
+  "shoulder_back": [
+   23,
+   31
+  ],
+  "hip_top": [
+   32,
+   44
+  ],
+  "ground_y": 63
+ },
+ "note": "All parts are pre-positioned on the same 64x64 canvas; draw every layer at the same (x,y). No offsets needed.",
+ "draw_order_note": "Requested order body->head->arm->leg works. Optional nicer: leg->body->arm->head (hip band tucks under torso).",
+ "arm_note": "Each arm_*.png contains BOTH arms: front arm at right shoulder (claw forward), back arm at left shoulder (darkened)."
+}

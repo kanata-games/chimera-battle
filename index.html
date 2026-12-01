@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#100818">
+<title>キメラ錬成バトル</title>
+<style>
+:root{
+  --bg:#100818;
+  --bg2:#1a0e28;
+  --panel:#241530cc;
+  --panel-sol:#241530;
+  --panel2:#2e1b3d;
+  --line:#5a3878;
+  --gold:#d4a84b;
+  --gold2:#f0d78c;
+  --text:#f3eaff;
+  --muted:#a890b8;
+  --accent:#c084fc;
+  --hp:#e85a8c;
+  --mp:#7c9cff;
+  --ok:#7dcea0;
+  --danger:#e74c6f;
+  --atb:#f0d78c;
+  --shadow:0 8px 24px #00000080;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;height:100%;background:#07040c;color:var(--text);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+  user-select:none;-webkit-user-select:none;overscroll-behavior:none;
+}
+#app{
+  width:100%;max-width:430px;height:100%;height:100dvh;margin:0 auto;
+  background:
+    radial-gradient(ellipse at 50% 8%, #4a2068 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, #2a1040 0%, transparent 40%),
+    linear-gradient(180deg,#160c22 0%,#0c0614 100%);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  box-shadow:0 0 0 1px #2a1638;
+}
+.screen{display:none;flex-direction:column;flex:1;min-height:0;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));}
+.screen.active{display:flex;}
+h1,h2,h3,p{margin:0;}
+.btn{
+  appearance:none;border:1px solid var(--gold);background:linear-gradient(180deg,#5a2d86,#3a1a58);
+  color:var(--gold2);font-weight:700;font-size:16px;letter-spacing:.08em;
+  border-radius:14px;padding:13px 18px;width:100%;cursor:pointer;
+  box-shadow:0 4px 0 #1a0a28, var(--shadow);font-family:inherit;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1a0a28;}
+.btn:disabled{opacity:.45;pointer-events:none;}
+.btn-ghost{
+  background:transparent;border:1px solid var(--line);color:var(--muted);
+  box-shadow:none;font-size:14px;padding:10px 14px;
+}
+.btn-row{display:flex;gap:10px;}
+.btn-row .btn{flex:1;}
+.header{
+  display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:36px;
+}
+.header h2{font-size:17px;letter-spacing:.12em;color:var(--gold2);flex:1;text-align:center;}
+.back{
+  appearance:none;border:1px solid var(--line);background:#1a0e28;color:var(--muted);
+  border-radius:10px;padding:6px 10px;font-size:12px;font-family:inherit;cursor:pointer;min-width:64px;
+}
+.spacer{width:64px;}
+.scroll{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;}
+.foot{padding-top:8px;}
+
+/* Title */
+#screen-title{align-items:center;justify-content:space-between;text-align:center;padding-top:calc(36px + env(safe-area-inset-top));}
+.logo-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;}
+.logo{
+  font-size:28px;font-weight:800;letter-spacing:.18em;line-height:1.4;
+  color:var(--gold2);text-shadow:0 0 18px #c084fc88, 0 3px 0 #3a1840;
+}
+.logo small{display:block;font-size:11px;letter-spacing:.42em;color:var(--accent);font-weight:600;margin-bottom:6px;opacity:.9;}
+.subtitle{margin-top:8px;font-size:12px;color:var(--muted);letter-spacing:.16em;}
+.title-art{margin:18px 0 8px;image-rendering:pixelated;image-rendering:crisp-edges;width:192px;height:192px;background:#12081c;border:2px solid #4a2d66;border-radius:8px;box-shadow:0 0 24px #6b3fa044, inset 0 0 20px #0008;}
+.credits{font-size:11px;color:#8a7098;letter-spacing:.14em;line-height:1.8;padding-bottom:8px;}
+.credits b{color:#c4a8dc;font-weight:600;}
+
+/* Craft / program panels */
+.preview-box{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(180deg,#1a1028,#12081c);
+  border:1px solid var(--line);border-radius:12px;padding:6px;margin-bottom:8px;
+  box-shadow:inset 0 0 20px #0006;
+}
+.preview-box canvas{
+  image-rendering:pixelated;image-rendering:crisp-edges;
+  width:128px;height:128px;background:#0e0816;
+  border-radius:6px;
+}
+.stat-grid{flex:1;display:grid;grid-template-columns:1fr;gap:4px;font-size:11px;min-width:0;}
+.stat{display:flex;align-items:center;gap:6px;color:var(--muted);}
+.stat b{color:var(--text);font-variant-numeric:tabular-nums;min-width:28px;text-align:right;}
+.stat .bar{flex:1;height:6px;background:#1a1020;border-radius:3px;overflow:hidden;border:1px solid #3a2048;}
+.stat .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:3px;}
+
+.core-card,.slot-block{
+  background:var(--panel-sol);border:1px solid var(--line);border-radius:12px;padding:6px 8px;margin-bottom:6px;
+}
+.core-card{border-color:#8a4aad;background:linear-gradient(180deg,#2e1844,#241530);}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:2px;}
+.part-title{font-size:14px;font-weight:700;color:var(--gold2);}
+.flavor{font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px;}
+.bonus{font-size:11px;color:#b8e0c8;margin-top:3px;}
+.part-row{display:flex;gap:6px;margin-top:6px;}
+.part-card{
+  flex:1;appearance:none;border:1px solid #3a2450;background:#1a1024;color:var(--text);
+  border-radius:10px;padding:6px 5px;cursor:pointer;font-family:inherit;text-align:left;min-height:62px;
+  word-break:keep-all;overflow-wrap:normal;
+}
+.part-card .nm{font-size:12px;font-weight:700;line-height:1.3;color:#eadcff;}
+.part-card .sm{font-size:10px;color:#9ad0b0;margin-top:4px;line-height:1.35;}
+.part-card.selected{border-color:var(--gold);background:linear-gradient(180deg,#3a2058,#2a1640);box-shadow:0 0 0 1px #d4a84b66;}
+.slot-block h3{font-size:11px;letter-spacing:.18em;color:var(--gold);font-weight:650;margin-bottom:2px;}
+
+/* Program */
+.hint{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px;background:#1a1024aa;border:1px solid #3a2450;border-radius:10px;padding:8px 10px;}
+.gambit{
+  display:grid;grid-template-columns:28px 1fr 16px 1fr;align-items:center;gap:6px;
+  background:var(--panel-sol);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;
+}
+.gambit .no{font-size:12px;font-weight:800;color:var(--gold);text-align:center;}
+.gambit .arrow{color:var(--accent);text-align:center;font-size:14px;}
+select.sel{
+  width:100%;appearance:none;-webkit-appearance:none;
+  background:#1a1024 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='%23c084fc' d='M1 1l5 5 5-5'/></svg>") no-repeat right 8px center;
+  color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 26px 10px 8px;
+  font-size:12px;font-family:inherit;
+}
+.skill-note{grid-column:2 / -1;font-size:10px;color:#b8e0c8;min-height:14px;}
+
+/* Battle */
+#screen-battle{padding-top:calc(8px + env(safe-area-inset-top));}
+.unit{
+  display:grid;grid-template-columns:128px 1fr;gap:8px;align-items:center;
+  background:#1a1024cc;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;
+}
+.unit canvas{image-rendering:pixelated;image-rendering:crisp-edges;width:128px;height:128px;background:#0e0816;border-radius:6px;}
+.unit .meta{min-width:0;}
+.unit .name{font-size:13px;font-weight:700;color:var(--gold2);display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
+.unit .name span{font-size:10px;color:var(--muted);font-weight:600;}
+.hp-row,.mp-row,.atb-row{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:10px;color:var(--muted);}
+.gbar{flex:1;height:8px;background:#140a1c;border:1px solid #3a2048;border-radius:4px;overflow:hidden;position:relative;}
+.gbar i{display:block;height:100%;width:0%;border-radius:3px;transition:width .15s linear;}
+.gbar.hp i{background:linear-gradient(90deg,#c44070,var(--hp));}
+.gbar.mp i{background:linear-gradient(90deg,#4a6ad0,var(--mp));height:6px;}
+.gbar.atb{height:5px;}
+.gbar.atb i{background:linear-gradient(90deg,#a08040,var(--atb));transition:none;}
+.tags{margin-top:4px;min-height:16px;font-size:10px;color:#c8e080;}
+.log{
+  flex:1;min-height:80px;overflow:auto;background:#0e0816;border:1px solid #3a2450;border-radius:10px;
+  padding:8px 10px;font-size:11px;line-height:1.55;color:#d8c8e8;
+}
+.log .line{margin:0 0 4px;}
+.log .line.me{color:#e6d6ff;}
+.log .line.foe{color:#f0c0c8;}
+.log .line.sys{color:var(--gold2);}
+.log .line.ok{color:#b8e0c8;}
+
+#result{
+  display:none;position:absolute;inset:0;background:#0a0610e6;
+  flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;z-index:5;text-align:center;
+}
+#result.show{display:flex;}
+#result h2{font-size:32px;letter-spacing:.2em;text-shadow:0 0 20px #c084fc88;}
+#result.win h2{color:var(--gold2);}
+#result.lose h2{color:#f090a0;}
+#result p{font-size:13px;color:var(--muted);line-height:1.6;}
+#result .sheet{
+  background:#160a20f7;border:1px solid var(--gold);border-radius:16px;
+  padding:22px 16px 16px;width:100%;max-width:320px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  box-shadow:0 0 40px #000c;
+}
+#result .btn-row{width:100%;}
+
+.blink{animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+</style>
+</head>
+<body>
+<div id="app">
+  <section class="screen active" id="screen-title">
+    <div class="logo-wrap">
+      <h1 class="logo"><small>DARK CHIMERA PROTO</small>キメラ錬成バトル</h1>
+      <p class="subtitle">核とパーツを組んで、行動をプログラムせよ</p>
+      <canvas id="title-canvas" class="title-art" width="64" height="64"></canvas>
+      <button class="btn" id="btn-start" style="max-width:280px;margin-top:18px;">はじめる</button>
+    </div>
+    <p class="credits">制作 <b>清掃員工房</b><br>企画 <b>カナタゲームズ</b></p>
+  </section>
+
+  <section class="screen" id="screen-craft">
+    <div class="header">
+      <button class="back" id="craft-back">タイトル</button>
+      <h2>錬　成</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <div class="preview-box">
+        <canvas id="craft-canvas" width="64" height="64"></canvas>
+        <div class="stat-grid" id="stat-grid"></div>
+      </div>
+      <div class="core-card" id="core-card"></div>
+      <div id="slots"></div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="btn-to-program">行動プログラムへ</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-program">
+    <div class="header">
+      <button class="back" id="prog-back">錬成にもどる</button>
+      <h2>行動プログラム</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <p class="hint">FF12のガンビットのように、上から順に条件を判定し、最初に成立した1行だけを実行します。3行まで組めます。</p>
+      <div id="gambits"></div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="btn-to-battle">戦闘開始</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-battle">
+    <div class="header">
+      <div class="spacer"></div>
+      <h2>戦　闘</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="unit" id="enemy-unit">
+      <canvas id="enemy-canvas" width="64" height="64"></canvas>
+      <div class="meta">
+        <div class="name">野良キメラ <span id="enemy-hp-text"></span></div>
+        <div class="hp-row">HP <div class="gbar hp"><i id="enemy-hp"></i></div></div>
+        <div class="atb-row">ATB <div class="gbar atb"><i id="enemy-atb"></i></div></div>
+        <div class="tags" id="enemy-tags"></div>
+      </div>
+    </div>
+    <div class="unit" id="player-unit">
+      <canvas id="player-canvas" width="64" height="64"></canvas>
+      <div class="meta">
+        <div class="name">錬成キメラ <span id="player-hp-text"></span></div>
+        <div class="hp-row">HP <div class="gbar hp"><i id="player-hp"></i></div></div>
+        <div class="mp-row">魔力 <div class="gbar mp"><i id="player-mp"></i></div></div>
+        <div class="atb-row">ATB <div class="gbar atb"><i id="player-atb"></i></div></div>
+        <div class="tags" id="player-tags"></div>
+      </div>
+    </div>
+    <div class="log" id="log"></div>
+    <div id="result">
+      <div class="sheet">
+        <h2 id="result-title"></h2>
+        <p id="result-msg"></p>
+        <div class="btn-row">
+          <button class="btn" id="btn-rematch">再戦</button>
+          <button class="btn btn-ghost" id="btn-rebuild">組み直す</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ======================================================================
+ * SPRITE SYSTEM
+ * 想定サイズ: 64 x 64 px
+ * 論理解像度は 32x32（1論理ピクセル = 2x2）で、CSS の
+ * image-rendering: pixelated により拡大表示する。
+ *
+ * 素材PNGは assets/sprites/ から事前ロードする（64x64 透過、位置合わせ済み）。
+ * USE_SPRITE_IMAGES=true のとき drawSprite() は画像をオフセットなしで重ねる。
+ * 読み込み失敗（または未到着）のIDだけ、既存の手続き描画にフォールバックする。
+ * 描画の入口は drawSprite() と composeChimera() のみ。
+ * 戦闘・錬成・タイトルはすべてここを通す。
+ *
+ * ファイル（64x64, 透過PNG）:
+ *   body_witchheart.png
+ *   head_wolf.png / head_owl.png / head_shell.png
+ *   arm_shell.png / arm_snake.png / arm_demon.png
+ *   leg_bat.png  / leg_goat.png  / leg_spider.png
+ *   enemy_stray.png（左向き）
+ * 描画順: 脚 → 本体 → 腕 → 頭（腰の帯が胴の下に収まる）
+ * ====================================================================== */
+const SPRITE_SIZE = 64; // 差し替えPNGの想定サイズ
+const LOGICAL = 32;
+const SCALE = SPRITE_SIZE / LOGICAL; // 2
+const SPRITE_BASE = "assets/sprites/";
+const SPRITE_IDS = [
+  "body_witchheart",
+  "head_wolf","head_owl","head_shell",
+  "arm_shell","arm_snake","arm_demon",
+  "leg_bat","leg_goat","leg_spider",
+  "enemy_stray"
+];
+const USE_SPRITE_IMAGES = true;
+const SPRITE_IMAGES = {};
+let spritesLoadSettled = false;
+
+function drawSprite(ctx, id, dx, dy, opt){
+  opt = opt || {};
+  ctx.save();
+  ctx.translate(dx, dy);
+  if (opt.flip){ ctx.translate(SPRITE_SIZE, 0); ctx.scale(-1, 1); }
+  if (opt.shake){ ctx.translate((Math.random()*2-1)*opt.shake, 0); }
+  if (opt.flash){ ctx.filter = "brightness(1.8)"; }
+  const img = USE_SPRITE_IMAGES ? SPRITE_IMAGES[id] : null;
+  if (img){
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, 0, 0, SPRITE_SIZE, SPRITE_SIZE);
+  } else if (!USE_SPRITE_IMAGES || spritesLoadSettled){
+    const drawer = SPRITE_DRAWERS[id];
+    if (drawer) drawer(ctx, opt);
+  }
+  ctx.restore();
+}
+
+function composeChimera(ctx, parts, opt){
+  /* レイヤー順: 脚（背面含む）→ 胴（核）→ 腕 → 頭
+     PNG差し替え時も同じ順で drawSprite する */
+  opt = opt || {};
+  ctx.clearRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
+  const bob = opt.bob || 0;
+  ctx.save();
+  ctx.translate(0, bob);
+  if (opt.lunge) ctx.translate(opt.lunge, 0);
+  drawSprite(ctx, "leg_" + parts.leg, 0, 0, opt);
+  drawSprite(ctx, "body_witchheart", 0, 0, opt);
+  drawSprite(ctx, "arm_" + parts.arm, 0, 0, opt);
+  drawSprite(ctx, "head_" + parts.head, 0, 0, opt);
+  ctx.restore();
+}
+
+function loadSpriteImages(map){
+  /* map: { id: url } を事前ロード。失敗したIDは SPRITE_IMAGES に入れず手続き描画へフォールバック */
+  const jobs = Object.keys(map).map(function(id){
+    return new Promise(function(resolve){
+      const img = new Image();
+      img.onload = function(){ SPRITE_IMAGES[id] = img; resolve(id); };
+      img.onerror = function(){ resolve(null); };
+      img.src = map[id];
+    });
+  });
+  return Promise.all(jobs);
+}
+
+function preloadGameSprites(){
+  const map = {};
+  SPRITE_IDS.forEach(function(id){ map[id] = SPRITE_BASE + id + ".png"; });
+  return loadSpriteImages(map).then(function(){
+    spritesLoadSettled = true;
+  });
+}
+
+/* --- procedural 32x32 pixel helpers --- */
+function P(ctx, x, y, w, h, c){
+  ctx.fillStyle = c;
+  ctx.fillRect(x * SCALE, y * SCALE, (w||1) * SCALE, (h||1) * SCALE);
+}
+function dots(ctx, coords, c){
+  for (let i=0;i<coords.length;i+=2) P(ctx, coords[i], coords[i+1], 1, 1, c);
+}
+
+const C = {
+  out:"#1a1020", skin:"#b89ad0", skinD:"#6e4e8a", skinL:"#d8c4ec",
+  heart:"#ff5a8c", heartL:"#ff9ab8",
+  eye:"#fff6e8", pup:"#2a1830",
+  wolf:"#d0b090", wolfD:"#8a6a48", wolfL:"#ead8c0", fang:"#fff8e8",
+  owl:"#c49a58", owlD:"#6a4a28", owlL:"#e8c888", beak:"#e8a030", iris:"#f0c040",
+  shell:"#6db8a0", shellD:"#2d6a58", shellL:"#c0f0e0",
+  snake:"#68a858", snakeD:"#3a6840", snakeL:"#c8e090",
+  demon:"#5a3068", demonD:"#301028", demonL:"#8a58a0", claw:"#e8d0f0",
+  bat:"#4a3068", batL:"#8a50a0", batB:"#c8a0d8",
+  goat:"#c8b090", goatD:"#7a6248", hoof:"#3a2820",
+  spi:"#403050", spiL:"#a070b0", spiA:"#e07090",
+  stray:"#7a8a50", strayD:"#4a5a30", strayL:"#b0c078", strayP:"#e8a0b0"
+};
+
+const SPRITE_DRAWERS = {
+  body_witchheart: function(ctx){
+    // torso + glowing heart (core)
+    P(ctx,11,13,10,11,C.out);
+    P(ctx,12,14,8,9,C.skinD);
+    P(ctx,13,14,6,8,C.skin);
+    P(ctx,14,15,4,3,C.skinL);
+    // heart
+    P(ctx,14,18,2,1,C.heart);
+    P(ctx,16,18,2,1,C.heart);
+    P(ctx,14,19,4,2,C.heart);
+    P(ctx,15,20,2,2,C.heart);
+    P(ctx,15,19,1,1,C.heartL);
+    // cute belly fold
+    P(ctx,13,22,6,1,C.skinD);
+  },
+  head_wolf: function(ctx){
+    // ears
+    P(ctx,9,2,4,5,C.out); P(ctx,19,2,4,5,C.out);
+    P(ctx,10,3,2,4,C.wolf); P(ctx,20,3,2,4,C.wolf);
+    P(ctx,11,4,1,2,C.heartL); P(ctx,20,4,1,2,C.heartL);
+    // skull
+    P(ctx,10,5,12,8,C.out);
+    P(ctx,11,6,10,6,C.wolf);
+    P(ctx,12,6,8,3,C.wolfL);
+    // snout
+    P(ctx,13,10,6,4,C.out);
+    P(ctx,14,10,4,3,C.wolfL);
+    P(ctx,15,12,2,1,C.pup);
+    // fangs
+    P(ctx,14,13,1,2,C.fang);
+    P(ctx,17,13,1,2,C.fang);
+    // eyes
+    P(ctx,12,8,2,2,C.eye); P(ctx,18,8,2,2,C.eye);
+    P(ctx,13,9,1,1,C.pup); P(ctx,18,9,1,1,C.pup);
+  },
+  head_owl: function(ctx){
+    P(ctx,10,3,12,10,C.out);
+    P(ctx,11,4,10,8,C.owl);
+    P(ctx,12,4,8,3,C.owlL);
+    // ear tufts
+    P(ctx,9,2,3,4,C.out); P(ctx,10,3,2,3,C.owlD);
+    P(ctx,20,2,3,4,C.out); P(ctx,20,3,2,3,C.owlD);
+    // huge eyes
+    P(ctx,11,7,5,5,C.out); P(ctx,16,7,5,5,C.out);
+    P(ctx,12,8,3,3,C.eye); P(ctx,17,8,3,3,C.eye);
+    P(ctx,13,9,2,2,C.iris); P(ctx,18,9,2,2,C.iris);
+    P(ctx,14,10,1,1,C.pup); P(ctx,18,10,1,1,C.pup);
+    // beak
+    P(ctx,15,11,2,3,C.beak);
+    P(ctx,15,13,2,1,C.owlD);
+  },
+  head_shell: function(ctx){
+    P(ctx,9,3,14,10,C.out);
+    P(ctx,10,4,12,8,C.shellD);
+    P(ctx,11,5,10,6,C.shell);
+    P(ctx,12,5,8,2,C.shellL);
+    // plates
+    P(ctx,14,7,4,1,C.shellD);
+    P(ctx,13,9,6,1,C.shellD);
+    // eyes peeking under visor
+    P(ctx,12,10,3,2,C.eye); P(ctx,17,10,3,2,C.eye);
+    P(ctx,13,11,1,1,C.pup); P(ctx,18,11,1,1,C.pup);
+  },
+  arm_shell: function(ctx){
+    // bulky claws
+    P(ctx,4,14,7,8,C.out); P(ctx,21,14,7,8,C.out);
+    P(ctx,5,15,5,6,C.shell); P(ctx,22,15,5,6,C.shell);
+    P(ctx,5,15,3,2,C.shellL); P(ctx,22,15,3,2,C.shellL);
+    P(ctx,6,20,2,3,C.shellD); P(ctx,24,20,2,3,C.shellD);
+  },
+  arm_snake: function(ctx){
+    // winding snake arms with tiny heads
+    P(ctx,5,13,3,3,C.out); P(ctx,4,15,4,3,C.out); P(ctx,3,17,4,4,C.out);
+    P(ctx,6,14,2,2,C.snake); P(ctx,5,16,2,2,C.snakeL); P(ctx,4,18,2,2,C.snake);
+    P(ctx,3,20,4,3,C.out); P(ctx,4,20,2,2,C.snakeL);
+    P(ctx,2,21,2,2,C.eye); P(ctx,2,22,1,1,C.pup);
+    P(ctx,24,13,3,3,C.out); P(ctx,24,15,4,3,C.out); P(ctx,25,17,4,4,C.out);
+    P(ctx,24,14,2,2,C.snake); P(ctx,25,16,2,2,C.snakeL); P(ctx,26,18,2,2,C.snake);
+    P(ctx,25,20,4,3,C.out); P(ctx,26,20,2,2,C.snakeL);
+    P(ctx,28,21,2,2,C.eye); P(ctx,29,22,1,1,C.pup);
+  },
+  arm_demon: function(ctx){
+    P(ctx,4,14,6,6,C.out); P(ctx,22,14,6,6,C.out);
+    P(ctx,5,15,4,4,C.demon); P(ctx,23,15,4,4,C.demon);
+    P(ctx,5,15,2,2,C.demonL);
+    // claws
+    P(ctx,3,19,2,3,C.claw); P(ctx,5,20,2,3,C.claw); P(ctx,7,19,2,3,C.claw);
+    P(ctx,23,19,2,3,C.claw); P(ctx,25,20,2,3,C.claw); P(ctx,27,19,2,3,C.claw);
+  },
+  leg_bat: function(ctx){
+    // wings behind, floating (no heavy legs)
+    P(ctx,1,10,10,12,C.out); P(ctx,21,10,10,12,C.out);
+    P(ctx,2,11,8,10,C.bat);
+    P(ctx,22,11,8,10,C.bat);
+    P(ctx,3,12,2,8,C.batL); P(ctx,6,13,2,7,C.batL);
+    P(ctx,24,12,2,8,C.batL); P(ctx,27,13,2,7,C.batL);
+    // bone fingers
+    P(ctx,2,11,8,1,C.batB); P(ctx,22,11,8,1,C.batB);
+    // tiny dangling feet
+    P(ctx,13,24,2,3,C.out); P(ctx,17,24,2,3,C.out);
+    P(ctx,13,24,2,2,C.skinD); P(ctx,17,24,2,2,C.skinD);
+  },
+  leg_goat: function(ctx){
+    P(ctx,11,23,4,7,C.out); P(ctx,17,23,4,7,C.out);
+    P(ctx,12,23,2,5,C.goat); P(ctx,18,23,2,5,C.goat);
+    P(ctx,11,28,4,2,C.hoof); P(ctx,17,28,4,2,C.hoof);
+    P(ctx,12,24,1,2,C.goatD); P(ctx,18,24,1,2,C.goatD);
+  },
+  leg_spider: function(ctx){
+    // multiple thin legs
+    const legs=[[8,22,3,6],[11,23,2,7],[19,23,2,7],[22,22,3,6],[6,20,3,4],[23,20,3,4]];
+    for (const L of legs){
+      P(ctx,L[0],L[1],L[2],L[3],C.out);
+      P(ctx,L[0],L[1],Math.max(1,L[2]-1),L[3]-1,C.spi);
+    }
+    P(ctx,9,26,2,1,C.spiL); P(ctx,21,26,2,1,C.spiL);
+    // tiny abdomen hint / cute mark
+    P(ctx,15,24,2,2,C.spiA);
+  },
+  enemy_stray: function(ctx){
+    // scruffy lopsided stray chimera (cat ear + bird wing + stubby tail)
+    P(ctx,10,12,13,11,C.out);
+    P(ctx,11,13,11,9,C.stray);
+    P(ctx,12,13,8,4,C.strayL);
+    // uneven ears
+    P(ctx,10,6,4,7,C.out); P(ctx,11,7,2,5,C.strayP);
+    P(ctx,19,8,5,5,C.out); P(ctx,20,9,3,3,C.strayD);
+    // face
+    P(ctx,13,15,3,3,C.eye); P(ctx,19,16,2,2,C.eye);
+    P(ctx,14,16,2,2,C.iris); P(ctx,19,16,1,1,C.pup);
+    P(ctx,17,18,2,1,C.pup);
+    // left bird wing
+    P(ctx,3,13,8,8,C.out); P(ctx,4,14,6,6,C.strayD);
+    P(ctx,5,15,2,4,C.strayL);
+    // stubby tail
+    P(ctx,22,20,6,4,C.out); P(ctx,23,21,4,2,C.strayP);
+    // legs
+    P(ctx,12,22,3,6,C.out); P(ctx,18,22,3,6,C.out);
+    P(ctx,13,22,1,5,C.strayD); P(ctx,19,22,1,5,C.strayD);
+  }
+};
+
+/* ======================================================================
+ * GAME DATA
+ * ====================================================================== */
+const CORE = {
+  id:"witchheart",
+  name:"魔女の心臓核",
+  desc:"魔女の心臓に魔力を凝縮した核。キメラの生命と魔力の礎となる。生物や物体の素材に魔力を込めて、この核に継ぎ足していく。",
+  stats:{ hp:80, atk:8, def:6, spd:8, mag:40 }
+};
+
+const PARTS = {
+  head:{
+    label:"頭部",
+    wolf:{ id:"wolf", name:"狼の牙頭", desc:"狼の頭蓋に闘争の魔力を込めた頭部。鋭い牙が敵を裂く。", stats:{ hp:10, atk:18, def:2, spd:4, mag:0 }, skill:{ id:"fang", name:"牙裂き", typ:"atk", mul:1.55, cost:10 } },
+    owl:{ id:"owl", name:"梟の賢頭", desc:"夜の森の梟の頭に知恵の魔力を込めたもの。魔力の流れを鋭くする。", stats:{ hp:8, atk:2, def:2, spd:2, mag:20 }, skill:{ id:"bolt", name:"魔弾", typ:"mag", mul:1.6, cost:12 } },
+    shell:{ id:"shell", name:"甲殻の盾頭", desc:"甲殻生物の外殻に守りの魔力を込めた兜頭。打撃をよく受け止める。", stats:{ hp:20, atk:4, def:16, spd:-2, mag:0 }, skill:{ id:"shellbash", name:"硬殻突き", typ:"atk", mul:1.25, cost:8 } }
+  },
+  arm:{
+    label:"腕部",
+    shell:{ id:"shell", name:"甲殻の腕", desc:"硬い甲殻に守りの魔力を込めた腕。盾のように敵の攻撃を阻む。", stats:{ hp:12, atk:4, def:14, spd:0, mag:0 }, skill:{ id:"shieldbash", name:"盾砕き", typ:"atk", mul:1.3, cost:8 } },
+    snake:{ id:"snake", name:"毒蛇の腕", desc:"毒蛇の胴を腕に錬成したもの。牙から魔毒が滴る。", stats:{ hp:6, atk:8, def:2, spd:2, mag:6 }, skill:{ id:"venom", name:"毒牙撃", typ:"atk", mul:1.2, cost:10, poison:true } },
+    demon:{ id:"demon", name:"悪魔の爪腕", desc:"魔獣の前肢に破壊の魔力を込めた腕。漆黒の爪が獲物を貫く。", stats:{ hp:4, atk:16, def:0, spd:4, mag:4 }, skill:{ id:"claws", name:"魔爪連撃", typ:"atk", mul:1.7, cost:12 } }
+  },
+  leg:{
+    label:"脚部",
+    bat:{ id:"bat", name:"蝙蝠の翼脚", desc:"蝙蝠の翼に風の魔力を込めた脚。身軽に宙を舞い、先手を取りやすい。", stats:{ hp:4, atk:4, def:0, spd:18, mag:6 }, skill:{ id:"dive", name:"急襲", typ:"spd", mul:1.35, cost:8 } },
+    goat:{ id:"goat", name:"山羊の蹄脚", desc:"山羊の脚に大地の魔力を込めたもの。踏み込みが重く、打たれ強い。", stats:{ hp:18, atk:6, def:4, spd:2, mag:0 }, skill:{ id:"stomp", name:"蹄砕き", typ:"atk", mul:1.4, cost:8 } },
+    spider:{ id:"spider", name:"蜘蛛の歩脚", desc:"蜘蛛の肢に機敏の魔力を込めた脚。静かに間合いを詰め、噛み跡に毒を残すこともある。", stats:{ hp:6, atk:4, def:2, spd:10, mag:4 }, skill:{ id:"web", name:"絡み咬み", typ:"atk", mul:1.15, cost:8, poison:true } }
+  }
+};
+
+const CONDITIONS = [
+  { id:"hp50", label:"自分HPが50%未満" },
+  { id:"ehp30", label:"敵HPが30%未満" },
+  { id:"enotpoison", label:"敵が毒でない" },
+  { id:"always", label:"常に" }
+];
+const ACTIONS = [
+  { id:"attack", label:"通常攻撃" },
+  { id:"skill", label:"パーツ技" },
+  { id:"heal", label:"回復" },
+  { id:"poison", label:"毒付与" },
+  { id:"guard", label:"防御" }
+];
+
+const ENEMY_BASE = {
+  name:"野良キメラ",
+  stats:{ hp:120, atk:16, def:8, spd:11, mag:12 }
+};
+
+/* ======================================================================
+ * STATE
+ * ====================================================================== */
+const state = {
+  screen:"title",
+  parts:{ head:"wolf", arm:"snake", leg:"bat" },
+  program:[
+    { cond:"hp50", act:"heal" },
+    { cond:"enotpoison", act:"poison" },
+    { cond:"always", act:"attack" }
+  ],
+  battle:null,
+  anim:{ t:0, player:"idle", enemy:"idle", playerLunge:0, enemyLunge:0, playerFlash:0, enemyFlash:0 }
+};
+
+function getPart(slot, id){ return PARTS[slot][id]; }
+
+function totalStats(){
+  const s = Object.assign({}, CORE.stats);
+  ["head","arm","leg"].forEach(function(slot){
+    const st = getPart(slot, state.parts[slot]).stats;
+    Object.keys(st).forEach(function(k){ s[k] += st[k]; });
+  });
+  s.hp = Math.max(1, s.hp);
+  s.atk = Math.max(1, s.atk);
+  s.def = Math.max(0, s.def);
+  s.spd = Math.max(1, s.spd);
+  s.mag = Math.max(0, s.mag);
+  return s;
+}
+
+function signatureSkill(){
+  // 装備依存のパーツ技。腕→頭→脚の順で特徴的な技を採用
+  const order = ["arm","head","leg"];
+  for (let i=0;i<order.length;i++){
+    const p = getPart(order[i], state.parts[order[i]]);
+    if (p.skill) return p.skill;
+  }
+  return { id:"pulse", name:"核パルス", typ:"mag", mul:1.2, cost:8 };
+}
+
+/* ======================================================================
+ * UI
+ * ====================================================================== */
+const $ = function(id){ return document.getElementById(id); };
+
+function showScreen(name){
+  state.screen = name;
+  ["title","craft","program","battle"].forEach(function(s){
+    $("screen-"+s).classList.toggle("active", s===name);
+  });
+  if (name==="craft") renderCraft();
+  if (name==="program") renderProgram();
+}
+
+function fmtBonus(st){
+  if (!st) return "";
+  const lab = {hp:"体力", atk:"攻撃", def:"防御", spd:"速度", mag:"魔力"};
+  return Object.keys(lab).filter(function(k){return st[k];})
+    .map(function(k){ return lab[k] + (st[k]>0?"+":"") + st[k]; })
+    .join(" ");
+}
+
+function partIds(slot){
+  return Object.keys(PARTS[slot]).filter(function(id){ return id !== "label"; });
+}
+
+function renderCraft(){
+  const stats = totalStats();
+  const maxRef = { hp:150, atk:50, def:40, spd:40, mag:80 };
+  const rows = [
+    ["hp","体力 HP"],["atk","攻撃"],["def","防御"],["spd","速度"],["mag","魔力"]
+  ];
+  $("stat-grid").innerHTML = rows.map(function(r){
+    const v = stats[r[0]];
+    const pct = Math.min(100, Math.round(v / maxRef[r[0]] * 100));
+    return '<div class="stat"><span>'+r[1]+'</span><b>'+v+'</b><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
+  }).join("");
+
+  $("core-card").innerHTML =
+    '<div class="kicker">核（必須）</div>'+
+    '<div class="part-title">'+CORE.name+'</div>'+
+    '<div class="bonus">'+fmtBonus(CORE.stats)+'</div>'+
+    '<p class="flavor">'+CORE.desc+'</p>';
+
+  const slots = $("slots");
+  slots.innerHTML = "";
+  ["head","arm","leg"].forEach(function(slot){
+    const block = document.createElement("div");
+    block.className = "slot-block";
+    const cur = getPart(slot, state.parts[slot]);
+    let cards = "";
+    partIds(slot).forEach(function(id){
+      const p = PARTS[slot][id];
+      cards += '<button class="part-card'+(id===state.parts[slot]?" selected":"")+'" data-slot="'+slot+'" data-id="'+id+'">'+
+        '<div class="nm">'+p.name+'</div><div class="sm">'+fmtBonus(p.stats)+'</div></button>';
+    });
+    block.innerHTML = '<h3>'+PARTS[slot].label+'</h3>'+
+      '<p class="flavor">'+cur.desc+'</p>'+
+      '<div class="part-row">'+cards+'</div>';
+    slots.appendChild(block);
+  });
+  slots.querySelectorAll(".part-card").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.parts[btn.getAttribute("data-slot")] = btn.getAttribute("data-id");
+      renderCraft();
+    });
+  });
+  paintCraft();
+}
+
+function renderProgram(){
+  const skill = signatureSkill();
+  const box = $("gambits");
+  box.innerHTML = "";
+  for (let i=0;i<3;i++){
+    const row = state.program[i];
+    const div = document.createElement("div");
+    div.className = "gambit";
+    const condOpts = CONDITIONS.map(function(c){
+      return '<option value="'+c.id+'"'+(row.cond===c.id?" selected":"")+'>'+c.label+'</option>';
+    }).join("");
+    const actOpts = ACTIONS.map(function(a){
+      const lab = a.id==="skill" ? ("パーツ技（"+skill.name+"）") : a.label;
+      return '<option value="'+a.id+'"'+(row.act===a.id?" selected":"")+'>'+lab+'</option>';
+    }).join("");
+    div.innerHTML =
+      '<div class="no">'+(i+1)+'</div>'+
+      '<select class="sel cond">'+condOpts+'</select>'+
+      '<div class="arrow">→</div>'+
+      '<select class="sel act">'+actOpts+'</select>'+
+      '<div class="skill-note"></div>';
+    const note = div.querySelector(".skill-note");
+    const updateNote = function(){
+      const act = div.querySelector(".act").value;
+      if (act==="skill") note.textContent = "装備中のパーツ技："+skill.name+"（魔力"+skill.cost+"）";
+      else if (act==="heal") note.textContent = "魔力を消費して体力を回復する";
+      else if (act==="poison") note.textContent = "魔力を消費して敵に毒を付与する";
+      else note.textContent = "";
+    };
+    div.querySelector(".cond").addEventListener("change", function(e){ state.program[i].cond = e.target.value; });
+    div.querySelector(".act").addEventListener("change", function(e){ state.program[i].act = e.target.value; updateNote(); });
+    updateNote();
+    box.appendChild(div);
+  }
+}
+
+/* ======================================================================
+ * BATTLE
+ * ====================================================================== */
+function makeUnit(name, stats, isPlayer){
+  return {
+    name:name, isPlayer:!!isPlayer,
+    maxHp:stats.hp, hp:stats.hp,
+    maxMp:stats.mag, mp:stats.mag,
+    atk:stats.atk, def:stats.def, spd:stats.spd, mag:stats.mag,
+    atb: isPlayer ? 20 : 8,
+    poison:0, guarding:false,
+    anim:"idle"
+  };
+}
+
+function startBattle(){
+  const st = totalStats();
+  state.battle = {
+    player: makeUnit("錬成キメラ", st, true),
+    enemy: makeUnit(ENEMY_BASE.name, Object.assign({}, ENEMY_BASE.stats), false),
+    over:false, winner:null,
+    lastTick:0
+  };
+  $("result").className = "";
+  $("result").classList.remove("show","win","lose");
+  $("log").innerHTML = "";
+  log("sys", "野良キメラが現れた！　行動プログラムで自動戦闘を開始する。");
+  showScreen("battle");
+  paintBattle();
+  updateBars();
+}
+
+function log(kind, text){
+  const el = $("log");
+  const p = document.createElement("div");
+  p.className = "line "+kind;
+  p.textContent = text;
+  el.appendChild(p);
+  el.scrollTop = el.scrollHeight;
+}
+
+function condOk(cond, self, foe){
+  if (cond==="hp50") return self.hp / self.maxHp < 0.5;
+  if (cond==="ehp30") return foe.hp / foe.maxHp < 0.3;
+  if (cond==="enotpoison") return foe.poison <= 0;
+  if (cond==="always") return true;
+  return false;
+}
+
+function dmgOf(atk, def, mul){
+  mul = mul || 1;
+  const raw = atk * mul - def * 0.45 + (Math.random()*4);
+  return Math.max(1, Math.floor(raw));
+}
+
+function applyDamage(foe, amount){
+  if (foe.guarding){
+    amount = Math.max(1, Math.floor(amount * 0.4));
+  }
+  foe.hp = Math.max(0, foe.hp - amount);
+  if (foe.isPlayer){ state.anim.playerFlash = 8; state.anim.player="hurt"; }
+  else { state.anim.enemyFlash = 8; state.anim.enemy="hurt"; }
+  return amount;
+}
+
+function applyPoison(foe, turns){
+  foe.poison = Math.max(foe.poison, turns||4);
+}
+
+function trySpend(self, cost){
+  if (self.mp < cost) return false;
+  self.mp -= cost;
+  return true;
+}
+
+function execAction(self, foe, act, lineNo){
+  const prefix = self.isPlayer && lineNo ? ("行"+lineNo+" → ") : (self.name+"の");
+  const lungeDir = self.isPlayer ? 6 : -6;
+  if (self.isPlayer) state.anim.playerLunge = lungeDir;
+  else state.anim.enemyLunge = lungeDir;
+
+  if (act==="heal"){
+    if (!trySpend(self, 12)){
+      log(self.isPlayer?"me":"foe", prefix+"回復…しかし魔力不足！　通常攻撃に切り替えた。");
+      return execAction(self, foe, "attack", null);
+    }
+    const heal = Math.floor(18 + self.mag * 0.45);
+    const real = Math.min(heal, self.maxHp - self.hp);
+    self.hp += real;
+    log("ok", prefix+"回復！　"+real+"回復した。（HP "+self.hp+"/"+self.maxHp+"）");
+    return;
+  }
+  if (act==="guard"){
+    self.guarding = true;
+    log(self.isPlayer?"me":"foe", prefix+"防御！　次の被ダメを軽減する。");
+    return;
+  }
+  if (act==="poison"){
+    if (!trySpend(self, 8)){
+      log(self.isPlayer?"me":"foe", prefix+"毒付与…しかし魔力不足！　通常攻撃に切り替えた。");
+      return execAction(self, foe, "attack", null);
+    }
+    applyPoison(foe, 4);
+    const chip = dmgOf(self.mag * 0.35 + self.atk * 0.25, foe.def, 1);
+    const dealt = applyDamage(foe, chip);
+    log(self.isPlayer?"me":"foe", prefix+"毒付与！　"+dealt+"ダメージ、毒をまぶした。");
+    return;
+  }
+  if (act==="skill"){
+    const sk = self.isPlayer ? signatureSkill() : { id:"scratch", name:"乱れ噛み", typ:"atk", mul:1.35, cost:8, poison:Math.random()<0.35 };
+    if (!trySpend(self, sk.cost||0)){
+      log(self.isPlayer?"me":"foe", prefix+"パーツ技…しかし魔力不足！　通常攻撃に切り替えた。");
+      return execAction(self, foe, "attack", null);
+    }
+    let power = self.atk;
+    if (sk.typ==="mag") power = self.mag * 0.7 + self.atk * 0.2;
+    if (sk.typ==="spd") power = self.spd * 0.7 + self.atk * 0.4;
+    const dealt = applyDamage(foe, dmgOf(power, foe.def, sk.mul||1.4));
+    let msg = prefix+(self.isPlayer?"パーツ技「"+sk.name+"」":sk.name)+"！　"+dealt+"ダメージ。";
+    if (sk.poison){ applyPoison(foe, 4); msg += "毒が回った！"; }
+    log(self.isPlayer?"me":"foe", msg);
+    return;
+  }
+  // attack
+  const dealt = applyDamage(foe, dmgOf(self.atk, foe.def, 1));
+  log(self.isPlayer?"me":"foe", prefix+"通常攻撃！　"+dealt+"ダメージ。");
+}
+
+function pickPlayerAction(player, enemy){
+  for (let i=0;i<state.program.length;i++){
+    const row = state.program[i];
+    if (condOk(row.cond, player, enemy)){
+      return { act: row.act, line: i+1 };
+    }
+  }
+  return { act:"attack", line: null };
+}
+
+function pickEnemyAction(enemy, player){
+  if (enemy.hp / enemy.maxHp < 0.3 && enemy.mp >= 12 && Math.random() < 0.7){
+    return "heal";
+  }
+  if (player.poison <= 0 && enemy.mp >= 8 && Math.random() < 0.4){
+    return "poison";
+  }
+  if (Math.random() < 0.18) return "skill";
+  if (Math.random() < 0.12) return "guard";
+  return "attack";
+}
+
+function checkEnd(){
+  const b = state.battle;
+  if (!b || b.over) return;
+  if (b.enemy.hp <= 0){ endBattle(true); }
+  else if (b.player.hp <= 0){ endBattle(false); }
+}
+
+function endBattle(win){
+  const b = state.battle;
+  b.over = true;
+  b.winner = win ? "player" : "enemy";
+  if (win){
+    log("sys", "勝利！　野良キメラを退けた。");
+    $("result-title").textContent = "勝利！";
+    $("result-msg").textContent = "錬成したキメラが野良キメラを打ち倒した。組み直して別の組み合わせも試してみよう。";
+    $("result").className = "show win";
+  } else {
+    log("sys", "敗北…　キメラは力尽きた。");
+    $("result-title").textContent = "敗北…";
+    $("result-msg").textContent = "パーツの配分や行動プログラムを組み直して、再戦してみよう。";
+    $("result").className = "show lose";
+  }
+  updateBars();
+}
+
+function unitTick(self, foe){
+  if (self.poison > 0){
+    const pd = 6 + Math.floor((self.maxHp > 100 ? 2 : 0));
+    self.hp = Math.max(0, self.hp - pd);
+    self.poison -= 1;
+    log(self.isPlayer?"me":"foe", self.name+"は毒で"+pd+"ダメージ！"+(self.poison<=0?"　毒が切れた。":""));
+    if (self.isPlayer){ state.anim.playerFlash = 6; } else { state.anim.enemyFlash = 6; }
+    updateBars();
+    checkEnd();
+    if (state.battle.over) return;
+  }
+  self.guarding = false;
+  if (self.isPlayer){
+    const pick = pickPlayerAction(self, foe);
+    execAction(self, foe, pick.act, pick.line);
+  } else {
+    execAction(self, foe, pickEnemyAction(self, foe), null);
+  }
+  updateBars();
+  checkEnd();
+}
+
+function updateBars(){
+  const b = state.battle;
+  if (!b) return;
+  const set = function(idBar, idText, cur, max){
+    $(idBar).style.width = Math.max(0, Math.round(cur/max*100)) + "%";
+    if (idText) $(idText).textContent = cur + " / " + max;
+  };
+  set("player-hp","player-hp-text", b.player.hp, b.player.maxHp);
+  set("player-mp", null, b.player.mp, Math.max(1,b.player.maxMp));
+  set("enemy-hp","enemy-hp-text", b.enemy.hp, b.enemy.maxHp);
+  $("player-atb").style.width = Math.min(100, b.player.atb) + "%";
+  $("enemy-atb").style.width = Math.min(100, b.enemy.atb) + "%";
+  $("player-tags").textContent = (b.player.poison>0?"毒 "+"残り"+b.player.poison+"　":"") + (b.player.guarding?"防御中":"");
+  $("enemy-tags").textContent = (b.enemy.poison>0?"毒 "+"残り"+b.enemy.poison+"　":"") + (b.enemy.guarding?"防御中":"");
+}
+
+/* ======================================================================
+ * ANIMATION / PAINT
+ * ====================================================================== */
+const canvases = {};
+function ctxOf(id){
+  if (!canvases[id]){
+    const c = $(id);
+    const cx = c.getContext("2d");
+    cx.imageSmoothingEnabled = false;
+    canvases[id] = cx;
+  }
+  return canvases[id];
+}
+
+function paintTitle(){
+  const ctx = ctxOf("title-canvas");
+  const bob = (Math.sin(state.anim.t / 20) > 0) ? 0 : 2;
+  composeChimera(ctx, state.parts, { bob:bob });
+}
+
+function paintCraft(){
+  const ctx = ctxOf("craft-canvas");
+  const bob = (Math.sin(state.anim.t / 18) > 0) ? 0 : 2;
+  composeChimera(ctx, state.parts, { bob:bob });
+}
+
+function paintBattle(){
+  if (!state.battle) return;
+  const bobP = state.anim.player==="idle" && (Math.sin(state.anim.t / 18) > 0) ? 0 : (state.anim.player==="idle"?2:0);
+  const bobE = state.anim.enemy==="idle" && (Math.sin(state.anim.t / 16 + 1) > 0) ? 0 : (state.anim.enemy==="idle"?2:0);
+  const pOpt = {
+    bob: bobP,
+    lunge: state.anim.playerLunge,
+    flash: state.anim.playerFlash>0,
+    shake: state.anim.playerFlash>0 ? 1 : 0
+  };
+  const eOpt = {
+    bob: bobE,
+    lunge: state.anim.enemyLunge,
+    flash: state.anim.enemyFlash>0,
+    shake: state.anim.enemyFlash>0 ? 1 : 0
+  };
+  composeChimera(ctxOf("player-canvas"), state.parts, pOpt);
+  const ectx = ctxOf("enemy-canvas");
+  ectx.clearRect(0,0,SPRITE_SIZE,SPRITE_SIZE);
+  ectx.save();
+  ectx.translate(0, bobE + 0);
+  if (eOpt.lunge) ectx.translate(eOpt.lunge, 0);
+  drawSprite(ectx, "enemy_stray", 0, 0, eOpt);
+  ectx.restore();
+}
+
+let lastTs = 0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  const dt = lastTs ? Math.min(50, ts-lastTs) : 16;
+  lastTs = ts;
+  state.anim.t += dt / 16;
+  if (state.anim.playerLunge) state.anim.playerLunge *= 0.7;
+  if (state.anim.enemyLunge) state.anim.enemyLunge *= 0.7;
+  if (Math.abs(state.anim.playerLunge)<0.4) state.anim.playerLunge = 0;
+  if (Math.abs(state.anim.enemyLunge)<0.4) state.anim.enemyLunge = 0;
+  if (state.anim.playerFlash>0) state.anim.playerFlash--;
+  if (state.anim.enemyFlash>0) state.anim.enemyFlash--;
+  if (state.anim.playerFlash===0 && state.anim.player==="hurt") state.anim.player="idle";
+  if (state.anim.enemyFlash===0 && state.anim.enemy==="hurt") state.anim.enemy="idle";
+
+  if (state.screen==="title") paintTitle();
+  else if (state.screen==="craft" || state.screen==="program") paintCraft();
+  else if (state.screen==="battle"){
+    const b = state.battle;
+    if (b && !b.over){
+      // ATB: SPD が高いほど早く満タン（おおよそ 1.2〜2.6 秒）
+      const step = dt / 16;
+      b.player.atb += (0.42 + b.player.spd * 0.028) * step;
+      b.enemy.atb  += (0.42 + b.enemy.spd  * 0.028) * step;
+      if (b.player.atb >= 100 && b.enemy.atb >= 100){
+        // 同時満タンは速度優先、同値ならプレイヤー
+        if (b.player.spd >= b.enemy.spd){ b.player.atb = 0; unitTick(b.player, b.enemy); }
+        else { b.enemy.atb = 0; unitTick(b.enemy, b.player); }
+      } else if (b.player.atb >= 100){ b.player.atb = 0; unitTick(b.player, b.enemy); }
+      else if (b.enemy.atb >= 100){ b.enemy.atb = 0; unitTick(b.enemy, b.player); }
+      $("player-atb").style.width = Math.min(100, b.player.atb) + "%";
+      $("enemy-atb").style.width = Math.min(100, b.enemy.atb) + "%";
+    }
+    paintBattle();
+  }
+}
+
+/* ======================================================================
+ * WIRING
+ * ====================================================================== */
+$("btn-start").addEventListener("click", function(){ showScreen("craft"); });
+$("craft-back").addEventListener("click", function(){ showScreen("title"); });
+$("btn-to-program").addEventListener("click", function(){ showScreen("program"); });
+$("prog-back").addEventListener("click", function(){ showScreen("craft"); });
+$("btn-to-battle").addEventListener("click", function(){ startBattle(); });
+$("btn-rematch").addEventListener("click", function(){ startBattle(); });
+$("btn-rebuild").addEventListener("click", function(){ showScreen("craft"); });
+
+// スクリーンショット／検証用フック
+window.__PROTO__ = {
+  show: showScreen,
+  startBattle: startBattle,
+  state: state,
+  SPRITE_SIZE: SPRITE_SIZE,
+  loadSpriteImages: loadSpriteImages,
+  totalStats: totalStats,
+  spriteIds: SPRITE_IDS,
+  spriteImages: SPRITE_IMAGES,
+  spritesReady: function(){ return spritesLoadSettled; }
+};
+
+preloadGameSprites().then(function(){
+  if (state.screen==="title") paintTitle();
+  else if (state.screen==="craft" || state.screen==="program") paintCraft();
+  else if (state.screen==="battle") paintBattle();
+});
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
