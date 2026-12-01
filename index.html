@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#100818">
 <title>キメラ錬成バトル</title>
 <style>
+
 :root{
   --bg:#100818;
   --bg2:#1a0e28;
@@ -79,7 +80,7 @@ h1,h2,h3,p{margin:0;}
 }
 .logo small{display:block;font-size:11px;letter-spacing:.42em;color:var(--accent);font-weight:600;margin-bottom:6px;opacity:.9;}
 .subtitle{margin-top:8px;font-size:12px;color:var(--muted);letter-spacing:.16em;}
-.title-art{margin:18px 0 8px;image-rendering:pixelated;image-rendering:crisp-edges;width:192px;height:192px;background:#12081c;border:2px solid #4a2d66;border-radius:8px;box-shadow:0 0 24px #6b3fa044, inset 0 0 20px #0008;}
+.title-art{margin:18px 0 8px;image-rendering:pixelated;image-rendering:crisp-edges;width:192px;height:216px;background:#12081c;border:2px solid #4a2d66;border-radius:8px;box-shadow:0 0 24px #6b3fa044, inset 0 0 20px #0008;}
 .credits{font-size:11px;color:#8a7098;letter-spacing:.14em;line-height:1.8;padding-bottom:8px;}
 .credits b{color:#c4a8dc;font-weight:600;}
 
@@ -92,7 +93,7 @@ h1,h2,h3,p{margin:0;}
 }
 .preview-box canvas{
   image-rendering:pixelated;image-rendering:crisp-edges;
-  width:128px;height:128px;background:#0e0816;
+  width:128px;height:144px;background:#0e0816;
   border-radius:6px;
 }
 .stat-grid{flex:1;display:grid;grid-template-columns:1fr;gap:4px;font-size:11px;min-width:0;}
@@ -142,7 +143,7 @@ select.sel{
   display:grid;grid-template-columns:128px 1fr;gap:8px;align-items:center;
   background:#1a1024cc;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px;
 }
-.unit canvas{image-rendering:pixelated;image-rendering:crisp-edges;width:128px;height:128px;background:#0e0816;border-radius:6px;}
+.unit canvas{image-rendering:pixelated;image-rendering:crisp-edges;width:128px;height:144px;background:#0e0816;border-radius:6px;}
 .unit .meta{min-width:0;}
 .unit .name{font-size:13px;font-weight:700;color:var(--gold2);display:flex;justify-content:space-between;align-items:baseline;gap:6px;}
 .unit .name span{font-size:10px;color:var(--muted);font-weight:600;}
@@ -183,47 +184,213 @@ select.sel{
 
 .blink{animation:pulse 1.6s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* v0.2 hub / lists */
+.mat-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px;}
+.mat-chip{font-size:11px;background:#1a1024;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--muted);}
+.mat-chip b{color:var(--gold2);margin-left:3px;font-variant-numeric:tabular-nums;}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.card-list{display:flex;flex-direction:column;gap:8px;}
+.list-card{
+  appearance:none;width:100%;text-align:left;border:1px solid var(--line);
+  background:var(--panel-sol);border-radius:12px;padding:10px;color:var(--text);
+  font-family:inherit;cursor:pointer;
+}
+.list-card.selected{border-color:var(--gold);box-shadow:0 0 0 1px #d4a84b66;}
+.list-card .nm{font-weight:700;color:var(--gold2);font-size:13px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.list-card .sm{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45;}
+.threat{font-size:10px;letter-spacing:.14em;font-weight:700;}
+.threat.easy{color:var(--ok);}
+.threat.mid{color:var(--gold2);}
+.threat.hard{color:#f0a0a8;}
+.threat.boss{color:#e074ff;}
+.recipe-cost{font-size:11px;color:#b8e0c8;margin-top:4px;line-height:1.45;}
+.inherit-row{display:flex;gap:6px;margin:6px 0;align-items:stretch;}
+.inherit-row .lab{width:32px;font-size:11px;color:var(--gold);display:flex;align-items:center;}
+.inherit-row button{flex:1;}
+.toast{
+  display:none;position:absolute;left:50%;bottom:88px;transform:translateX(-50%);
+  background:#1a1024f2;border:1px solid var(--gold);color:var(--gold2);
+  padding:8px 14px;border-radius:12px;font-size:12px;z-index:8;
+  max-width:86%;text-align:center;line-height:1.4;
+}
+.toast.show{display:block;}
+.owned{font-size:10px;color:var(--accent);font-weight:700;}
+.dex-sec{margin-bottom:12px;}
+.dex-sec h3{font-size:11px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;}
+.dex-item{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-bottom:1px solid #2a1840;color:var(--muted);}
+.dex-item.have{color:var(--text);}
+.pct{font-size:22px;color:var(--gold2);letter-spacing:.08em;text-align:center;margin:4px 0 12px;}
+.sub{font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:8px;}
+.tabrow{display:flex;gap:6px;margin-bottom:8px;}
+.tabrow .btn{padding:8px 10px;font-size:13px;}
+.tabrow .btn.on{background:linear-gradient(180deg,#5a2d86,#3a1a58);}
+#hub-name{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:4px;}
+.mini-ok{font-size:11px;color:var(--ok);}
+.drop-line{font-size:12px;color:#b8e0c8;line-height:1.5;}
+
 </style>
 </head>
 <body>
 <div id="app">
   <section class="screen active" id="screen-title">
     <div class="logo-wrap">
-      <h1 class="logo"><small>DARK CHIMERA PROTO</small>キメラ錬成バトル</h1>
-      <p class="subtitle">核とパーツを組んで、行動をプログラムせよ</p>
-      <canvas id="title-canvas" class="title-art" width="64" height="64"></canvas>
-      <button class="btn" id="btn-start" style="max-width:280px;margin-top:18px;">はじめる</button>
+      <h1 class="logo"><small>DARK CHIMERA PROTO v0.2</small>キメラ錬成バトル</h1>
+      <p class="subtitle">素材を集め、合体し、キメラを育てよ</p>
+      <canvas id="title-canvas" class="title-art" width="64" height="72"></canvas>
+      <button class="btn" id="btn-start" style="max-width:280px;margin-top:18px;">工房へ</button>
     </div>
     <p class="credits">制作 <b>清掃員工房</b><br>企画 <b>カナタゲームズ</b></p>
   </section>
 
-  <section class="screen" id="screen-craft">
+  <section class="screen" id="screen-hub">
     <div class="header">
-      <button class="back" id="craft-back">タイトル</button>
-      <h2>錬　成</h2>
+      <div class="spacer"></div>
+      <h2>魔女の工房</h2>
       <div class="spacer"></div>
     </div>
     <div class="scroll">
       <div class="preview-box">
-        <canvas id="craft-canvas" width="64" height="64"></canvas>
-        <div class="stat-grid" id="stat-grid"></div>
+        <canvas id="hub-canvas" width="64" height="72"></canvas>
+        <div style="flex:1;min-width:0;">
+          <div id="hub-name"></div>
+          <div class="stat-grid" id="hub-stats"></div>
+        </div>
       </div>
-      <div class="core-card" id="core-card"></div>
-      <div id="slots"></div>
+      <div class="mat-bar" id="hub-mats"></div>
+      <button class="btn" id="btn-sortie">出撃</button>
+      <div class="menu-grid">
+        <button class="btn btn-ghost" id="btn-party">編成</button>
+        <button class="btn btn-ghost" id="btn-craft">錬成</button>
+        <button class="btn btn-ghost" id="btn-fusion">合体</button>
+        <button class="btn btn-ghost" id="btn-dex">図鑑</button>
+      </div>
     </div>
     <div class="foot">
-      <button class="btn" id="btn-to-program">行動プログラムへ</button>
+      <button class="btn btn-ghost" id="btn-reset">セーブをリセット</button>
     </div>
+  </section>
+
+  <section class="screen" id="screen-sortie">
+    <div class="header">
+      <button class="back" id="sortie-back">工房</button>
+      <h2>出　撃</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <p class="hint">戦う相手を選ぶ。強い敵ほど良い素材を落とすが、育成不足だと厳しい。</p>
+      <div class="card-list" id="enemy-list"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-party">
+    <div class="header">
+      <button class="back" id="party-back">工房</button>
+      <h2>編　成</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <p class="sub" id="party-inv"></p>
+      <div class="card-list" id="party-list"></div>
+    </div>
+    <div class="foot">
+      <div class="btn-row">
+        <button class="btn" id="btn-new-chimera">新しく組む</button>
+        <button class="btn btn-ghost" id="btn-party-program">行動プログラム</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-assemble">
+    <div class="header">
+      <button class="back" id="assemble-back">もどる</button>
+      <h2 id="assemble-title">キメラを組む</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <div class="preview-box">
+        <canvas id="assemble-canvas" width="64" height="72"></canvas>
+        <div class="stat-grid" id="assemble-stats"></div>
+      </div>
+      <div id="assemble-core"></div>
+      <div id="assemble-slots"></div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="btn-assemble-ok">これで組む</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-craft">
+    <div class="header">
+      <button class="back" id="craft-back">工房</button>
+      <h2>錬　成</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <div class="mat-bar" id="craft-mats"></div>
+      <div class="tabrow">
+        <button class="btn btn-ghost on" id="tab-parts">パーツ</button>
+        <button class="btn btn-ghost" id="tab-cores">コア</button>
+      </div>
+      <p class="hint" id="craft-hint">素材と魔屑を消費して、持っていないパーツやコアを作り出す。</p>
+      <div class="card-list" id="recipe-list"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-fusion">
+    <div class="header">
+      <button class="back" id="fusion-back">工房</button>
+      <h2>合　体</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll">
+      <p class="hint">キメラ2体を合体させると、コアの組み合わせで新しいコアが生まれる。元の2体は消え、各部位は親のどちらかから引き継ぐ。</p>
+      <div class="two-col">
+        <div>
+          <div class="kicker">親 A</div>
+          <div class="card-list" id="fuse-a-list"></div>
+        </div>
+        <div>
+          <div class="kicker">親 B</div>
+          <div class="card-list" id="fuse-b-list"></div>
+        </div>
+      </div>
+      <div id="fuse-preview-wrap" style="margin-top:10px;display:none;">
+        <div class="kicker">合体結果（予告）</div>
+        <div class="preview-box">
+          <canvas id="fusion-canvas" width="64" height="72"></canvas>
+          <div style="flex:1;min-width:0;">
+            <div class="part-title" id="fuse-result-name"></div>
+            <div class="stat-grid" id="fuse-result-stats"></div>
+            <p class="flavor" id="fuse-result-core"></p>
+          </div>
+        </div>
+        <div class="kicker">引き継ぐパーツ</div>
+        <div id="fuse-inherit"></div>
+      </div>
+    </div>
+    <div class="foot">
+      <button class="btn" id="btn-fuse-ok" disabled>合体する</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-dex">
+    <div class="header">
+      <button class="back" id="dex-back">工房</button>
+      <h2>図　鑑</h2>
+      <div class="spacer"></div>
+    </div>
+    <div class="scroll" id="dex-body"></div>
   </section>
 
   <section class="screen" id="screen-program">
     <div class="header">
-      <button class="back" id="prog-back">錬成にもどる</button>
+      <button class="back" id="prog-back">もどる</button>
       <h2>行動プログラム</h2>
       <div class="spacer"></div>
     </div>
     <div class="scroll">
-      <p class="hint">FF12のガンビットのように、上から順に条件を判定し、最初に成立した1行だけを実行します。3行まで組めます。</p>
+      <p class="hint">上から順に条件を判定し、最初に成立した1行だけを実行します。出撃するキメラごとに組めます。</p>
       <div id="gambits"></div>
     </div>
     <div class="foot">
@@ -238,18 +405,18 @@ select.sel{
       <div class="spacer"></div>
     </div>
     <div class="unit" id="enemy-unit">
-      <canvas id="enemy-canvas" width="64" height="64"></canvas>
+      <canvas id="enemy-canvas" width="64" height="72"></canvas>
       <div class="meta">
-        <div class="name">野良キメラ <span id="enemy-hp-text"></span></div>
+        <div class="name"><span id="enemy-name">敵</span> <span id="enemy-hp-text"></span></div>
         <div class="hp-row">HP <div class="gbar hp"><i id="enemy-hp"></i></div></div>
         <div class="atb-row">ATB <div class="gbar atb"><i id="enemy-atb"></i></div></div>
         <div class="tags" id="enemy-tags"></div>
       </div>
     </div>
     <div class="unit" id="player-unit">
-      <canvas id="player-canvas" width="64" height="64"></canvas>
+      <canvas id="player-canvas" width="64" height="72"></canvas>
       <div class="meta">
-        <div class="name">錬成キメラ <span id="player-hp-text"></span></div>
+        <div class="name"><span id="player-name">錬成キメラ</span> <span id="player-hp-text"></span></div>
         <div class="hp-row">HP <div class="gbar hp"><i id="player-hp"></i></div></div>
         <div class="mp-row">魔力 <div class="gbar mp"><i id="player-mp"></i></div></div>
         <div class="atb-row">ATB <div class="gbar atb"><i id="player-atb"></i></div></div>
@@ -261,48 +428,44 @@ select.sel{
       <div class="sheet">
         <h2 id="result-title"></h2>
         <p id="result-msg"></p>
+        <p class="drop-line" id="result-drops"></p>
         <div class="btn-row">
           <button class="btn" id="btn-rematch">再戦</button>
-          <button class="btn btn-ghost" id="btn-rebuild">組み直す</button>
+          <button class="btn btn-ghost" id="btn-to-hub">工房に戻る</button>
         </div>
       </div>
     </div>
   </section>
+
+  <div class="toast" id="toast"></div>
 </div>
+
 <script>
 (function(){
 "use strict";
 
 /* ======================================================================
  * SPRITE SYSTEM
- * 想定サイズ: 64 x 64 px
- * 論理解像度は 32x32（1論理ピクセル = 2x2）で、CSS の
- * image-rendering: pixelated により拡大表示する。
+ * 想定サイズ: 64 x 64 px（キャンバスは上下に 4px の余白を持ち 64 x 72）
+ * 論理解像度は 32x32（1論理ピクセル = 2x2）。image-rendering: pixelated で整数倍拡大。
  *
  * 素材PNGは assets/sprites/ から事前ロードする（64x64 透過、位置合わせ済み）。
  * USE_SPRITE_IMAGES=true のとき drawSprite() は画像をオフセットなしで重ねる。
  * 読み込み失敗（または未到着）のIDだけ、既存の手続き描画にフォールバックする。
- * 描画の入口は drawSprite() と composeChimera() のみ。
- * 戦闘・錬成・タイトルはすべてここを通す。
- *
- * ファイル（64x64, 透過PNG）:
- *   body_witchheart.png
- *   head_wolf.png / head_owl.png / head_shell.png
- *   arm_shell.png / arm_snake.png / arm_demon.png
- *   leg_bat.png  / leg_goat.png  / leg_spider.png
- *   enemy_stray.png（左向き）
- * 描画順: 脚 → 本体 → 腕 → 頭（腰の帯が胴の下に収まる）
+ * 描画順: 脚 → 本体（コア）→ 腕 → 頭
  * ====================================================================== */
-const SPRITE_SIZE = 64; // 差し替えPNGの想定サイズ
+const SPRITE_SIZE = 64;
+const SPRITE_PAD_Y = 4;
+const CANVAS_H = SPRITE_SIZE + SPRITE_PAD_Y * 2; // 72
 const LOGICAL = 32;
-const SCALE = SPRITE_SIZE / LOGICAL; // 2
+const SCALE = SPRITE_SIZE / LOGICAL;
 const SPRITE_BASE = "assets/sprites/";
 const SPRITE_IDS = [
-  "body_witchheart",
-  "head_wolf","head_owl","head_shell",
+  "body_witchheart","body_beast","body_shell","body_gale","body_abyss",
+  "head_wolf","head_owl","head_shell","head_abyss",
   "arm_shell","arm_snake","arm_demon",
-  "leg_bat","leg_goat","leg_spider",
-  "enemy_stray"
+  "leg_bat","leg_goat","leg_spider","leg_shadow",
+  "enemy_stray","enemy_wolf","enemy_toxicshell","enemy_abyss"
 ];
 const USE_SPRITE_IMAGES = true;
 const SPRITE_IMAGES = {};
@@ -326,24 +489,32 @@ function drawSprite(ctx, id, dx, dy, opt){
   ctx.restore();
 }
 
-function composeChimera(ctx, parts, opt){
-  /* レイヤー順: 脚（背面含む）→ 胴（核）→ 腕 → 頭
-     PNG差し替え時も同じ順で drawSprite する */
+function beginSprite(ctx, opt){
   opt = opt || {};
-  ctx.clearRect(0, 0, SPRITE_SIZE, SPRITE_SIZE);
-  const bob = opt.bob || 0;
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   ctx.save();
-  ctx.translate(0, bob);
+  ctx.translate(0, SPRITE_PAD_Y + (opt.bob || 0));
   if (opt.lunge) ctx.translate(opt.lunge, 0);
+}
+
+function composeChimera(ctx, parts, opt){
+  opt = opt || {};
+  beginSprite(ctx, opt);
   drawSprite(ctx, "leg_" + parts.leg, 0, 0, opt);
-  drawSprite(ctx, "body_witchheart", 0, 0, opt);
+  drawSprite(ctx, parts.body || "body_witchheart", 0, 0, opt);
   drawSprite(ctx, "arm_" + parts.arm, 0, 0, opt);
   drawSprite(ctx, "head_" + parts.head, 0, 0, opt);
   ctx.restore();
 }
 
+function drawEnemySprite(ctx, id, opt){
+  beginSprite(ctx, opt || {});
+  drawSprite(ctx, id, 0, 0, opt || {});
+  ctx.restore();
+}
+
 function loadSpriteImages(map){
-  /* map: { id: url } を事前ロード。失敗したIDは SPRITE_IMAGES に入れず手続き描画へフォールバック */
   const jobs = Object.keys(map).map(function(id){
     return new Promise(function(resolve){
       const img = new Image();
@@ -363,7 +534,6 @@ function preloadGameSprites(){
   });
 }
 
-/* --- procedural 32x32 pixel helpers --- */
 function P(ctx, x, y, w, h, c){
   ctx.fillStyle = c;
   ctx.fillRect(x * SCALE, y * SCALE, (w||1) * SCALE, (h||1) * SCALE);
@@ -530,35 +700,255 @@ const SPRITE_DRAWERS = {
   }
 };
 
+;
+
+
+Object.assign(SPRITE_DRAWERS, {
+  body_beast: function(ctx){
+    P(ctx,10,13,12,11,C.out);
+    P(ctx,11,14,10,9,"#6a3030");
+    P(ctx,12,14,8,8,"#a05048");
+    P(ctx,13,15,6,3,"#c87868");
+    P(ctx,14,18,2,1,"#ff8040"); P(ctx,16,18,2,1,"#ff8040");
+    P(ctx,14,19,4,2,"#ff8040"); P(ctx,15,20,2,2,"#ff8040");
+    P(ctx,15,19,1,1,"#ffd0a0");
+    P(ctx,13,22,6,1,"#6a3030");
+  },
+  body_shell: function(ctx){
+    P(ctx,9,13,14,12,C.out);
+    P(ctx,10,14,12,10,"#2d6a58");
+    P(ctx,11,14,10,9,"#5a9a84");
+    P(ctx,12,15,8,3,"#c0f0e0");
+    P(ctx,14,18,4,3,"#6db8a0");
+    P(ctx,15,19,2,2,"#e8fff4");
+    P(ctx,12,21,8,1,"#2d6a58");
+    P(ctx,11,16,2,2,"#c0f0e0"); P(ctx,19,16,2,2,"#c0f0e0");
+  },
+  body_gale: function(ctx){
+    P(ctx,11,13,10,11,C.out);
+    P(ctx,12,14,8,9,"#243868");
+    P(ctx,13,14,6,8,"#3a5a98");
+    P(ctx,14,15,4,3,"#88b0e8");
+    P(ctx,14,18,2,1,"#80e0ff"); P(ctx,16,18,2,1,"#80e0ff");
+    P(ctx,14,19,4,2,"#80e0ff"); P(ctx,15,20,2,2,"#80e0ff");
+    P(ctx,15,19,1,1,"#e8ffff");
+    P(ctx,10,16,2,1,"#88b0e8"); P(ctx,20,17,2,1,"#88b0e8");
+  },
+  body_abyss: function(ctx){
+    P(ctx,10,13,12,11,C.out);
+    P(ctx,11,14,10,9,"#1a0828");
+    P(ctx,12,14,8,8,"#3a1860");
+    P(ctx,13,15,6,3,"#6a38a0");
+    P(ctx,14,18,2,1,"#c040ff"); P(ctx,16,18,2,1,"#c040ff");
+    P(ctx,14,19,4,2,"#c040ff"); P(ctx,15,20,2,2,"#a020e0");
+    P(ctx,15,19,1,1,"#f0c0ff");
+    P(ctx,11,17,1,1,"#c040ff"); P(ctx,20,16,1,1,"#c040ff");
+  },
+  head_abyss: function(ctx){
+    // long horns touching near top
+    P(ctx,10,0,3,7,C.out); P(ctx,11,1,1,6,"#6a38a0");
+    P(ctx,20,0,3,7,C.out); P(ctx,21,1,1,6,"#6a38a0");
+    P(ctx,10,5,12,9,C.out);
+    P(ctx,11,6,10,7,"#3a1860");
+    P(ctx,12,6,8,3,"#6a38a0");
+    P(ctx,12,9,3,3,C.eye); P(ctx,17,9,3,3,C.eye);
+    P(ctx,13,10,2,2,"#c040ff"); P(ctx,18,10,2,2,"#c040ff");
+    P(ctx,14,11,1,1,C.pup); P(ctx,18,11,1,1,C.pup);
+    P(ctx,15,13,2,2,"#c040ff");
+  },
+  leg_shadow: function(ctx){
+    P(ctx,10,23,4,8,C.out); P(ctx,18,23,4,8,C.out);
+    P(ctx,11,23,2,7,"#3a1860"); P(ctx,19,23,2,7,"#3a1860");
+    P(ctx,8,28,4,4,C.out); P(ctx,20,28,4,4,C.out);
+    P(ctx,8,29,3,2,"#6a38a0"); P(ctx,21,29,3,2,"#6a38a0");
+    P(ctx,12,30,2,2,"#c040ff"); P(ctx,18,30,2,2,"#c040ff");
+  },
+  enemy_wolf: function(ctx){
+    // left-facing bulky wolf chimera
+    P(ctx,8,10,16,13,C.out);
+    P(ctx,9,11,14,11,"#7a5040");
+    P(ctx,10,11,10,5,"#b08068");
+    // ears
+    P(ctx,16,3,5,8,C.out); P(ctx,17,4,3,6,"#7a5040"); P(ctx,18,6,1,3,"#e8a0b0");
+    P(ctx,22,5,5,6,C.out); P(ctx,23,6,3,4,"#5a3828");
+    // snout left
+    P(ctx,4,14,7,6,C.out); P(ctx,5,15,5,4,"#d0a088");
+    P(ctx,4,17,2,1,C.pup);
+    P(ctx,5,18,1,2,C.fang); P(ctx,8,18,1,2,C.fang);
+    // eye
+    P(ctx,12,14,3,3,C.eye); P(ctx,12,15,2,2,"#f0c040"); P(ctx,12,16,1,1,C.pup);
+    // tail
+    P(ctx,22,18,7,5,C.out); P(ctx,23,19,5,3,"#7a5040");
+    // legs
+    P(ctx,11,22,4,7,C.out); P(ctx,18,22,4,7,C.out);
+    P(ctx,12,22,2,6,"#5a3828"); P(ctx,19,22,2,6,"#5a3828");
+  },
+  enemy_toxicshell: function(ctx){
+    P(ctx,8,10,18,14,C.out);
+    P(ctx,9,11,16,12,"#2d6a58");
+    P(ctx,10,12,14,10,"#5a9a84");
+    P(ctx,12,12,10,4,"#c0f0e0");
+    // snake head left
+    P(ctx,2,14,8,7,C.out); P(ctx,3,15,6,5,C.snake);
+    P(ctx,3,16,2,2,C.eye); P(ctx,3,17,1,1,C.pup);
+    P(ctx,2,18,2,1,"#88e070");
+    // eye under shell
+    P(ctx,14,16,3,3,C.eye); P(ctx,15,17,1,1,C.pup);
+    // stubby legs
+    P(ctx,12,23,4,6,C.out); P(ctx,20,23,4,6,C.out);
+    P(ctx,13,23,2,5,"#2d6a58"); P(ctx,21,23,2,5,"#2d6a58");
+    // toxin drip
+    P(ctx,6,20,1,3,"#88e070");
+  },
+  enemy_abyss: function(ctx){
+    P(ctx,7,8,18,16,C.out);
+    P(ctx,8,9,16,14,"#1a0828");
+    P(ctx,9,10,14,12,"#3a1860");
+    P(ctx,11,10,8,4,"#6a38a0");
+    // horns
+    P(ctx,10,1,4,8,C.out); P(ctx,11,2,2,7,"#6a38a0");
+    P(ctx,20,1,4,8,C.out); P(ctx,21,2,2,7,"#6a38a0");
+    // multi eyes
+    P(ctx,10,13,3,3,C.eye); P(ctx,16,12,4,4,C.eye); P(ctx,21,14,2,2,C.eye);
+    P(ctx,11,14,2,2,"#c040ff"); P(ctx,17,13,2,2,"#c040ff"); P(ctx,21,14,1,1,C.pup);
+    // left claw
+    P(ctx,1,16,8,7,C.out); P(ctx,2,17,6,5,"#3a1860");
+    P(ctx,1,20,2,3,"#f0c0ff"); P(ctx,3,21,2,3,"#f0c0ff");
+    // tail
+    P(ctx,22,18,8,6,C.out); P(ctx,23,19,6,4,"#6a38a0");
+    P(ctx,26,17,3,3,"#c040ff");
+    // legs
+    P(ctx,11,23,4,7,C.out); P(ctx,19,23,4,7,C.out);
+    P(ctx,12,23,2,6,"#1a0828"); P(ctx,20,23,2,6,"#1a0828");
+    // chest glow
+    P(ctx,14,17,4,3,"#c040ff"); P(ctx,15,18,2,2,"#f0c0ff");
+  }
+});
+
+
+
 /* ======================================================================
  * GAME DATA
  * ====================================================================== */
-const CORE = {
-  id:"witchheart",
-  name:"魔女の心臓核",
-  desc:"魔女の心臓に魔力を凝縮した核。キメラの生命と魔力の礎となる。生物や物体の素材に魔力を込めて、この核に継ぎ足していく。",
-  stats:{ hp:80, atk:8, def:6, spd:8, mag:40 }
+const CORES = {
+  witchheart:{ id:"witchheart", name:"魔女の心臓核", short:"心臓", rank:1, body:"body_witchheart",
+    desc:"魔女の心臓に魔力を凝縮した核。生命と魔力の礎。",
+    stats:{ hp:80, atk:8, def:6, spd:8, mag:40 } },
+  beast:{ id:"beast", name:"獣の闘魂核", short:"闘魂", rank:2, body:"body_beast",
+    desc:"獣の闘争心を固めた核。攻撃に優れる。",
+    stats:{ hp:95, atk:20, def:8, spd:10, mag:14 } },
+  shell:{ id:"shell", name:"甲殻の守護核", short:"守護", rank:2, body:"body_shell",
+    desc:"甲殻の守りを圧縮した核。打たれ強い。",
+    stats:{ hp:130, atk:10, def:22, spd:5, mag:10 } },
+  gale:{ id:"gale", name:"夜翼の疾風核", short:"疾風", rank:3, body:"body_gale",
+    desc:"夜の風を封じた核。速さと魔を兼ねる。",
+    stats:{ hp:110, atk:14, def:12, spd:20, mag:32 } },
+  abyss:{ id:"abyss", name:"深淵の混沌核", short:"混沌", rank:4, body:"body_abyss",
+    desc:"深淵の混沌を束ねた最上の核。すべてが高い。",
+    stats:{ hp:140, atk:22, def:18, spd:16, mag:40 } }
 };
+
+const FUSION = {
+  "beast+witchheart":"gale",
+  "shell+witchheart":"gale",
+  "beast+shell":"gale",
+  "beast+beast":"gale",
+  "shell+shell":"gale",
+  "gale+witchheart":"gale",
+  "beast+gale":"abyss",
+  "gale+shell":"abyss",
+  "abyss+witchheart":"abyss",
+  "abyss+beast":"abyss",
+  "abyss+gale":"abyss",
+  "abyss+shell":"abyss",
+  "abyss+abyss":"abyss",
+  "gale+gale":"abyss",
+  "witchheart+witchheart":"beast"
+};
+
+function fuseCoreId(a, b){
+  const key = [a,b].sort().join("+");
+  return FUSION[key] || "witchheart";
+}
 
 const PARTS = {
   head:{
     label:"頭部",
-    wolf:{ id:"wolf", name:"狼の牙頭", desc:"狼の頭蓋に闘争の魔力を込めた頭部。鋭い牙が敵を裂く。", stats:{ hp:10, atk:18, def:2, spd:4, mag:0 }, skill:{ id:"fang", name:"牙裂き", typ:"atk", mul:1.55, cost:10 } },
-    owl:{ id:"owl", name:"梟の賢頭", desc:"夜の森の梟の頭に知恵の魔力を込めたもの。魔力の流れを鋭くする。", stats:{ hp:8, atk:2, def:2, spd:2, mag:20 }, skill:{ id:"bolt", name:"魔弾", typ:"mag", mul:1.6, cost:12 } },
-    shell:{ id:"shell", name:"甲殻の盾頭", desc:"甲殻生物の外殻に守りの魔力を込めた兜頭。打撃をよく受け止める。", stats:{ hp:20, atk:4, def:16, spd:-2, mag:0 }, skill:{ id:"shellbash", name:"硬殻突き", typ:"atk", mul:1.25, cost:8 } }
+    owl:{ id:"owl", name:"梟の賢頭", desc:"夜の森の梟の頭に知恵の魔力を込めたもの。",
+      stats:{ hp:8, atk:2, def:2, spd:2, mag:20 }, skill:{ id:"bolt", name:"魔弾", typ:"mag", mul:1.6, cost:12 } },
+    wolf:{ id:"wolf", name:"狼の牙頭", desc:"狼の頭蓋に闘争の魔力を込めた頭部。",
+      stats:{ hp:10, atk:18, def:2, spd:4, mag:0 }, skill:{ id:"fang", name:"牙裂き", typ:"atk", mul:1.55, cost:10 } },
+    shell:{ id:"shell", name:"甲殻の盾頭", desc:"甲殻生物の外殻に守りの魔力を込めた兜頭。",
+      stats:{ hp:20, atk:4, def:16, spd:-2, mag:0 }, skill:{ id:"shellbash", name:"硬殻突き", typ:"atk", mul:1.25, cost:8 } },
+    abyss:{ id:"abyss", name:"深淵の角頭", desc:"深淵の角に闇の魔力を込めた頭部。",
+      stats:{ hp:12, atk:16, def:4, spd:2, mag:16 }, skill:{ id:"abyssedge", name:"深淵の一閃", typ:"mag", mul:1.75, cost:14 } }
   },
   arm:{
     label:"腕部",
-    shell:{ id:"shell", name:"甲殻の腕", desc:"硬い甲殻に守りの魔力を込めた腕。盾のように敵の攻撃を阻む。", stats:{ hp:12, atk:4, def:14, spd:0, mag:0 }, skill:{ id:"shieldbash", name:"盾砕き", typ:"atk", mul:1.3, cost:8 } },
-    snake:{ id:"snake", name:"毒蛇の腕", desc:"毒蛇の胴を腕に錬成したもの。牙から魔毒が滴る。", stats:{ hp:6, atk:8, def:2, spd:2, mag:6 }, skill:{ id:"venom", name:"毒牙撃", typ:"atk", mul:1.2, cost:10, poison:true } },
-    demon:{ id:"demon", name:"悪魔の爪腕", desc:"魔獣の前肢に破壊の魔力を込めた腕。漆黒の爪が獲物を貫く。", stats:{ hp:4, atk:16, def:0, spd:4, mag:4 }, skill:{ id:"claws", name:"魔爪連撃", typ:"atk", mul:1.7, cost:12 } }
+    shell:{ id:"shell", name:"甲殻の腕", desc:"硬い甲殻に守りの魔力を込めた腕。",
+      stats:{ hp:12, atk:4, def:14, spd:0, mag:0 }, skill:{ id:"shieldbash", name:"盾砕き", typ:"atk", mul:1.3, cost:8 } },
+    snake:{ id:"snake", name:"毒蛇の腕", desc:"毒蛇の胴を腕に錬成したもの。牙から魔毒が滴る。",
+      stats:{ hp:6, atk:8, def:2, spd:2, mag:6 }, skill:{ id:"venom", name:"毒牙撃", typ:"atk", mul:1.2, cost:10, poison:true } },
+    demon:{ id:"demon", name:"悪魔の爪腕", desc:"魔獣の前肢に破壊の魔力を込めた腕。",
+      stats:{ hp:4, atk:16, def:0, spd:4, mag:4 }, skill:{ id:"claws", name:"魔爪連撃", typ:"atk", mul:1.7, cost:12 } }
   },
   leg:{
     label:"脚部",
-    bat:{ id:"bat", name:"蝙蝠の翼脚", desc:"蝙蝠の翼に風の魔力を込めた脚。身軽に宙を舞い、先手を取りやすい。", stats:{ hp:4, atk:4, def:0, spd:18, mag:6 }, skill:{ id:"dive", name:"急襲", typ:"spd", mul:1.35, cost:8 } },
-    goat:{ id:"goat", name:"山羊の蹄脚", desc:"山羊の脚に大地の魔力を込めたもの。踏み込みが重く、打たれ強い。", stats:{ hp:18, atk:6, def:4, spd:2, mag:0 }, skill:{ id:"stomp", name:"蹄砕き", typ:"atk", mul:1.4, cost:8 } },
-    spider:{ id:"spider", name:"蜘蛛の歩脚", desc:"蜘蛛の肢に機敏の魔力を込めた脚。静かに間合いを詰め、噛み跡に毒を残すこともある。", stats:{ hp:6, atk:4, def:2, spd:10, mag:4 }, skill:{ id:"web", name:"絡み咬み", typ:"atk", mul:1.15, cost:8, poison:true } }
+    goat:{ id:"goat", name:"山羊の蹄脚", desc:"山羊の脚に大地の魔力を込めたもの。",
+      stats:{ hp:18, atk:6, def:4, spd:2, mag:0 }, skill:{ id:"stomp", name:"蹄砕き", typ:"atk", mul:1.4, cost:8 } },
+    bat:{ id:"bat", name:"蝙蝠の翼脚", desc:"蝙蝠の翼に風の魔力を込めた脚。",
+      stats:{ hp:4, atk:4, def:0, spd:18, mag:6 }, skill:{ id:"dive", name:"急襲", typ:"spd", mul:1.35, cost:8 } },
+    spider:{ id:"spider", name:"蜘蛛の歩脚", desc:"蜘蛛の肢に機敏の魔力を込めた脚。",
+      stats:{ hp:6, atk:4, def:2, spd:10, mag:4 }, skill:{ id:"web", name:"絡み咬み", typ:"atk", mul:1.15, cost:8, poison:true } },
+    shadow:{ id:"shadow", name:"影渡り脚", desc:"影そのものに歩法を託した脚。極めて速い。",
+      stats:{ hp:6, atk:6, def:2, spd:22, mag:8 }, skill:{ id:"shadowdive", name:"影襲", typ:"spd", mul:1.5, cost:10 } }
   }
+};
+
+const MATS = {
+  dust:{ id:"dust", name:"魔屑" },
+  fang:{ id:"fang", name:"狼の牙" },
+  venom:{ id:"venom", name:"蛇の毒腺" },
+  wing:{ id:"wing", name:"蝙蝠の翼膜" },
+  shell:{ id:"shell", name:"甲殻片" },
+  claw:{ id:"claw", name:"魔獣の爪" },
+  abyssdrop:{ id:"abyssdrop", name:"深淵の雫" }
+};
+
+const RECIPES = [
+  { typ:"part", slot:"head", id:"owl", mats:{ dust:2 } },
+  { typ:"part", slot:"arm", id:"shell", mats:{ dust:2 } },
+  { typ:"part", slot:"leg", id:"goat", mats:{ dust:2 } },
+  { typ:"part", slot:"head", id:"wolf", mats:{ fang:2, dust:2 } },
+  { typ:"part", slot:"head", id:"shell", mats:{ shell:2, dust:2 } },
+  { typ:"part", slot:"head", id:"abyss", mats:{ abyssdrop:2, dust:4 } },
+  { typ:"part", slot:"arm", id:"snake", mats:{ venom:2, dust:2 } },
+  { typ:"part", slot:"arm", id:"demon", mats:{ claw:2, dust:3 } },
+  { typ:"part", slot:"leg", id:"bat", mats:{ wing:2, dust:2 } },
+  { typ:"part", slot:"leg", id:"spider", mats:{ venom:1, wing:1, dust:2 } },
+  { typ:"part", slot:"leg", id:"shadow", mats:{ abyssdrop:1, wing:2, dust:3 } },
+  { typ:"core", id:"witchheart", mats:{ dust:5 } },
+  { typ:"core", id:"beast", mats:{ fang:3, dust:4 } },
+  { typ:"core", id:"shell", mats:{ shell:3, dust:4 } }
+];
+
+const ENEMIES = {
+  stray:{ id:"stray", name:"野良キメラ", sprite:"enemy_stray", threat:"easy", threatLab:"初級",
+    desc:"工房の近くをうろつく寄せ集め。魔屑と翼膜をよく落とす。",
+    stats:{ hp:85, atk:12, def:6, spd:8, mag:8 },
+    drops:[ {id:"dust", n:[2,3], p:1}, {id:"wing", n:[1,1], p:1} ] },
+  wolf:{ id:"wolf", name:"牙狼キメラ", sprite:"enemy_wolf", threat:"mid", threatLab:"中級",
+    desc:"牙と闘争心が先に立つ中堅。狼の牙と魔獣の爪の出所。",
+    stats:{ hp:155, atk:23, def:11, spd:13, mag:8 },
+    drops:[ {id:"fang", n:[2,2], p:1}, {id:"dust", n:[2,3], p:1}, {id:"claw", n:[1,1], p:0.45 } ] },
+  toxicshell:{ id:"toxicshell", name:"毒殻キメラ", sprite:"enemy_toxicshell", threat:"hard", threatLab:"上級",
+    desc:"毒と甲殻を重ねた重防衛。毒腺と甲殻片を落とす。",
+    stats:{ hp:200, atk:21, def:22, spd:10, mag:16 },
+    drops:[ {id:"venom", n:[2,2], p:1}, {id:"shell", n:[2,2], p:1}, {id:"dust", n:[2,3], p:1} ] },
+  abyss:{ id:"abyss", name:"深淵の残滓", sprite:"enemy_abyss", threat:"boss", threatLab:"最深",
+    desc:"工房の深層から滲み出た残滓。最強の敵。深淵の雫を持つ。",
+    stats:{ hp:260, atk:29, def:17, spd:16, mag:24 },
+    drops:[ {id:"abyssdrop", n:[1,1], p:1}, {id:"dust", n:[3,5], p:1}, {id:"claw", n:[1,1], p:0.5} ] }
 };
 
 const CONDITIONS = [
@@ -575,32 +965,120 @@ const ACTIONS = [
   { id:"guard", label:"防御" }
 ];
 
-const ENEMY_BASE = {
-  name:"野良キメラ",
-  stats:{ hp:120, atk:16, def:8, spd:11, mag:12 }
-};
+const DEFAULT_PROGRAM = [
+  { cond:"hp50", act:"heal" },
+  { cond:"enotpoison", act:"poison" },
+  { cond:"always", act:"attack" }
+];
+
+const SAVE_KEY = "chimera-battle-v02";
 
 /* ======================================================================
  * STATE
  * ====================================================================== */
-const state = {
+let game = null;
+const ui = {
   screen:"title",
-  parts:{ head:"wolf", arm:"snake", leg:"bat" },
-  program:[
-    { cond:"hp50", act:"heal" },
-    { cond:"enotpoison", act:"poison" },
-    { cond:"always", act:"attack" }
-  ],
-  battle:null,
-  anim:{ t:0, player:"idle", enemy:"idle", playerLunge:0, enemyLunge:0, playerFlash:0, enemyFlash:0 }
+  craftTab:"parts",
+  enemyId:"stray",
+  programReturn:"sortie",
+  editId:null,
+  asm:{ core:"witchheart", head:null, arm:null, leg:null },
+  fuseA:null,
+  fuseB:null,
+  inherit:{ head:"a", arm:"a", leg:"a" },
+  atbMul:1,
+  lastDrops:[]
 };
+const anim = { t:0, player:"idle", enemy:"idle", playerLunge:0, enemyLunge:0, playerFlash:0, enemyFlash:0 };
+let battle = null;
+
+function defaultDex(){
+  return {
+    cores:{ witchheart:true },
+    parts:{ "head:owl":true, "arm:shell":true, "leg:goat":true },
+    mats:{}
+  };
+}
+
+function freshGame(){
+  return {
+    v:2,
+    nextId:2,
+    activeId:1,
+    mats:{},
+    inv:{ cores:{ witchheart:1 }, parts:{ head:{ owl:1 }, arm:{ shell:1 }, leg:{} } },
+    chimeras:[{
+      id:1, name:"心臓-1", core:"witchheart",
+      head:"owl", arm:"shell", leg:"goat",
+      program: DEFAULT_PROGRAM.map(function(r){ return { cond:r.cond, act:r.act }; })
+    }],
+    dex: defaultDex(),
+    wins:{}
+  };
+}
+
+function activeChimera(){
+  return game.chimeras.find(function(c){ return c.id===game.activeId; }) || game.chimeras[0] || null;
+}
+
+function discoverCore(id){ game.dex.cores[id] = true; }
+function discoverPart(slot, id){ game.dex.parts[slot+":"+id] = true; }
+function discoverMat(id){ game.dex.mats[id] = true; }
+
+function addMat(id, n){
+  game.mats[id] = (game.mats[id]||0) + n;
+  if (n>0) discoverMat(id);
+}
+function matCount(id){ return game.mats[id]||0; }
+function partCount(slot, id){ const s=game.inv.parts[slot]; return (s && s[id])||0; }
+function coreCount(id){ return game.inv.cores[id]||0; }
+function addPart(slot, id, n){
+  if (!game.inv.parts[slot]) game.inv.parts[slot] = {};
+  game.inv.parts[slot][id] = (game.inv.parts[slot][id]||0) + n;
+  if (n>0) discoverPart(slot, id);
+}
+function addCore(id, n){
+  game.inv.cores[id] = (game.inv.cores[id]||0) + n;
+  if (n>0) discoverCore(id);
+}
+function canPay(cost){
+  return Object.keys(cost).every(function(k){ return matCount(k) >= cost[k]; });
+}
+function pay(cost){
+  Object.keys(cost).forEach(function(k){ addMat(k, -cost[k]); });
+}
+
+function saveGame(){
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(game)); } catch(e){}
+}
+function loadGame(){
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return false;
+    const d = JSON.parse(raw);
+    if (!d || d.v!==2 || !d.chimeras) return false;
+    game = d;
+    if (!game.dex) game.dex = defaultDex();
+    if (!game.wins) game.wins = {};
+    if (!game.inv) game.inv = { cores:{}, parts:{ head:{}, arm:{}, leg:{} } };
+    return true;
+  } catch(e){ return false; }
+}
+function resetGame(){
+  game = freshGame();
+  saveGame();
+}
 
 function getPart(slot, id){ return PARTS[slot][id]; }
+function partIds(slot){
+  return Object.keys(PARTS[slot]).filter(function(id){ return id!=="label"; });
+}
 
-function totalStats(){
-  const s = Object.assign({}, CORE.stats);
+function totalStats(ch){
+  const s = Object.assign({}, CORES[ch.core].stats);
   ["head","arm","leg"].forEach(function(slot){
-    const st = getPart(slot, state.parts[slot]).stats;
+    const st = getPart(slot, ch[slot]).stats;
     Object.keys(st).forEach(function(k){ s[k] += st[k]; });
   });
   s.hp = Math.max(1, s.hp);
@@ -611,14 +1089,29 @@ function totalStats(){
   return s;
 }
 
-function signatureSkill(){
-  // 装備依存のパーツ技。腕→頭→脚の順で特徴的な技を採用
+function signatureSkill(ch){
   const order = ["arm","head","leg"];
   for (let i=0;i<order.length;i++){
-    const p = getPart(order[i], state.parts[order[i]]);
+    const p = getPart(order[i], ch[order[i]]);
     if (p.skill) return p.skill;
   }
   return { id:"pulse", name:"核パルス", typ:"mag", mul:1.2, cost:8 };
+}
+
+function drawPartsOf(ch){
+  return { head:ch.head, arm:ch.arm, leg:ch.leg, body:CORES[ch.core].body };
+}
+
+function makeName(coreId){
+  const short = CORES[coreId].short;
+  let max = 0;
+  game.chimeras.forEach(function(c){
+    if (c.name.indexOf(short+"-")===0){
+      const n = parseInt(c.name.slice(short.length+1), 10);
+      if (n>max) max = n;
+    }
+  });
+  return short + "-" + (max+1);
 }
 
 /* ======================================================================
@@ -626,12 +1119,29 @@ function signatureSkill(){
  * ====================================================================== */
 const $ = function(id){ return document.getElementById(id); };
 
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ el.classList.remove("show"); }, 1800);
+}
+
 function showScreen(name){
-  state.screen = name;
-  ["title","craft","program","battle"].forEach(function(s){
-    $("screen-"+s).classList.toggle("active", s===name);
+  ui.screen = name;
+  const tb = $("toast");
+  if (tb) tb.classList.remove("show");
+  ["title","hub","sortie","party","assemble","craft","fusion","dex","program","battle"].forEach(function(s){
+    const el = $("screen-"+s);
+    if (el) el.classList.toggle("active", s===name);
   });
+  if (name==="hub") renderHub();
+  if (name==="sortie") renderSortie();
+  if (name==="party") renderParty();
+  if (name==="assemble") renderAssemble();
   if (name==="craft") renderCraft();
+  if (name==="fusion") renderFusion();
+  if (name==="dex") renderDex();
   if (name==="program") renderProgram();
 }
 
@@ -643,60 +1153,445 @@ function fmtBonus(st){
     .join(" ");
 }
 
-function partIds(slot){
-  return Object.keys(PARTS[slot]).filter(function(id){ return id !== "label"; });
-}
-
-function renderCraft(){
-  const stats = totalStats();
-  const maxRef = { hp:150, atk:50, def:40, spd:40, mag:80 };
-  const rows = [
-    ["hp","体力 HP"],["atk","攻撃"],["def","防御"],["spd","速度"],["mag","魔力"]
-  ];
-  $("stat-grid").innerHTML = rows.map(function(r){
+function renderStatGrid(el, stats){
+  const maxRef = { hp:220, atk:70, def:60, spd:55, mag:90 };
+  const rows = [["hp","体力 HP"],["atk","攻撃"],["def","防御"],["spd","速度"],["mag","魔力"]];
+  el.innerHTML = rows.map(function(r){
     const v = stats[r[0]];
     const pct = Math.min(100, Math.round(v / maxRef[r[0]] * 100));
     return '<div class="stat"><span>'+r[1]+'</span><b>'+v+'</b><div class="bar"><i style="width:'+pct+'%"></i></div></div>';
   }).join("");
+}
 
-  $("core-card").innerHTML =
-    '<div class="kicker">核（必須）</div>'+
-    '<div class="part-title">'+CORE.name+'</div>'+
-    '<div class="bonus">'+fmtBonus(CORE.stats)+'</div>'+
-    '<p class="flavor">'+CORE.desc+'</p>';
+function renderMats(el){
+  const ids = Object.keys(MATS);
+  const chips = ids.filter(function(id){ return matCount(id)>0; }).map(function(id){
+    return '<span class="mat-chip">'+MATS[id].name+'<b>'+matCount(id)+'</b></span>';
+  });
+  el.innerHTML = chips.length ? chips.join("") : '<span class="mat-chip">素材はまだない</span>';
+}
 
-  const slots = $("slots");
+function costText(cost){
+  return Object.keys(cost).map(function(k){
+    const have = matCount(k);
+    const need = cost[k];
+    const ok = have>=need;
+    return (ok?"":"⚠") + MATS[k].name + " "+have+"/"+need;
+  }).join("　");
+}
+
+function renderHub(){
+  const ch = activeChimera();
+  if (!ch){
+    $("hub-name").textContent = "キメラがいない";
+    $("hub-stats").innerHTML = '<p class="flavor">編成から新しく組もう。</p>';
+  } else {
+    $("hub-name").textContent = ch.name + "　" + CORES[ch.core].name;
+    renderStatGrid($("hub-stats"), totalStats(ch));
+    paintHub();
+  }
+  renderMats($("hub-mats"));
+}
+
+function renderSortie(){
+  const box = $("enemy-list");
+  box.innerHTML = "";
+  Object.keys(ENEMIES).forEach(function(id){
+    const e = ENEMIES[id];
+    const w = game.wins[id]||0;
+    const drops = e.drops.map(function(d){ return MATS[d.id].name; }).filter(function(v,i,a){return a.indexOf(v)===i;}).join("・");
+    const btn = document.createElement("button");
+    btn.className = "list-card";
+    btn.setAttribute("data-enemy", id);
+    btn.innerHTML = '<div class="nm">'+e.name+'<span class="threat '+e.threat+'">'+e.threatLab+'</span></div>'+
+      '<div class="sm">'+e.desc+'<br>ドロップ：'+drops+(w?('　勝利'+w+'回'):'')+'</div>';
+    btn.addEventListener("click", function(){
+      if (!activeChimera()){ toast("出撃するキメラがいない"); return; }
+      ui.enemyId = id;
+      ui.programReturn = "sortie";
+      showScreen("program");
+    });
+    box.appendChild(btn);
+  });
+}
+
+function invSummary(){
+  const cores = Object.keys(CORES).map(function(id){
+    const n = coreCount(id); return n? (CORES[id].short+"×"+n) : null;
+  }).filter(Boolean);
+  const parts = [];
+  ["head","arm","leg"].forEach(function(slot){
+    partIds(slot).forEach(function(id){
+      const n = partCount(slot, id);
+      if (n) parts.push(getPart(slot,id).name+"×"+n);
+    });
+  });
+  const a = [];
+  if (cores.length) a.push("コア："+cores.join("、"));
+  if (parts.length) a.push("パーツ："+parts.join("、"));
+  return a.join("　") || "予備のコア・パーツなし";
+}
+
+function renderParty(){
+  $("party-inv").textContent = "予備　"+invSummary();
+  const box = $("party-list");
+  box.innerHTML = "";
+  if (!game.chimeras.length){
+    box.innerHTML = '<p class="hint">キメラがいない。下の「新しく組む」から作成できる。</p>';
+    return;
+  }
+  game.chimeras.forEach(function(ch){
+    const st = totalStats(ch);
+    const btn = document.createElement("button");
+    btn.className = "list-card"+(ch.id===game.activeId?" selected":"");
+    btn.innerHTML = '<div class="nm">'+ch.name+(ch.id===game.activeId?'<span class="owned">出撃中</span>':'')+'</div>'+
+      '<div class="sm">'+CORES[ch.core].name+'／'+getPart("head",ch.head).name+'／'+getPart("arm",ch.arm).name+'／'+getPart("leg",ch.leg).name+
+      '<br>HP'+st.hp+' 攻'+st.atk+' 防'+st.def+' 速'+st.spd+' 魔'+st.mag+'</div>';
+    btn.addEventListener("click", function(){
+      game.activeId = ch.id;
+      saveGame();
+      renderParty();
+    });
+    const row = document.createElement("div");
+    row.style.display="flex"; row.style.gap="6px"; row.style.margin="6px 0 2px";
+    const b1 = document.createElement("button");
+    b1.className="btn btn-ghost"; b1.style.padding="8px"; b1.textContent="付け替え";
+    b1.addEventListener("click", function(ev){ ev.stopPropagation(); startAssemble(ch.id); });
+    const b2 = document.createElement("button");
+    b2.className="btn btn-ghost"; b2.style.padding="8px"; b2.textContent="解体";
+    b2.addEventListener("click", function(ev){
+      ev.stopPropagation();
+      if (game.chimeras.length<=1){ toast("最後の1体は解体できない"); return; }
+      if (!confirm(ch.name+"を解体し、コアとパーツを倉庫に戻しますか？")) return;
+      dismantle(ch.id);
+    });
+    row.appendChild(b1); row.appendChild(b2);
+    btn.appendChild(row);
+    box.appendChild(btn);
+  });
+}
+
+function dismantle(id){
+  const ch = game.chimeras.find(function(c){ return c.id===id; });
+  if (!ch) return;
+  addCore(ch.core, 1);
+  addPart("head", ch.head, 1);
+  addPart("arm", ch.arm, 1);
+  addPart("leg", ch.leg, 1);
+  game.chimeras = game.chimeras.filter(function(c){ return c.id!==id; });
+  if (game.activeId===id) game.activeId = game.chimeras[0].id;
+  saveGame();
+  toast(ch.name+"を解体した");
+  renderParty();
+}
+
+function startAssemble(editId){
+  ui.editId = editId || null;
+  if (editId){
+    const ch = game.chimeras.find(function(c){ return c.id===editId; });
+    ui.asm = { core:ch.core, head:ch.head, arm:ch.arm, leg:ch.leg };
+    $("assemble-title").textContent = "付け替え";
+    $("btn-assemble-ok").textContent = "付け替える";
+  } else {
+    const cores = Object.keys(CORES).filter(function(id){ return coreCount(id)>0; });
+    ui.asm = { core: cores[0]||null, head:null, arm:null, leg:null };
+    ["head","arm","leg"].forEach(function(slot){
+      const first = partIds(slot).find(function(id){ return partCount(slot,id)>0; });
+      ui.asm[slot] = first || null;
+    });
+    $("assemble-title").textContent = "キメラを組む";
+    $("btn-assemble-ok").textContent = "これで組む";
+  }
+  showScreen("assemble");
+}
+
+function asmReady(){
+  return ui.asm.core && ui.asm.head && ui.asm.arm && ui.asm.leg;
+}
+
+function renderAssemble(){
+  const preview = { core:ui.asm.core||"witchheart", head:ui.asm.head||"owl", arm:ui.asm.arm||"shell", leg:ui.asm.leg||"goat" };
+  renderStatGrid($("assemble-stats"), totalStats(preview));
+  paintAssemble();
+
+  const coreBox = $("assemble-core");
+  let coresHtml = '<div class="slot-block"><h3>核</h3><div class="part-row">';
+  Object.keys(CORES).forEach(function(id){
+    const n = coreCount(id) + (ui.editId && activeForEdit().core===id ? 1 : 0);
+    if (!n && ui.asm.core!==id) return;
+    const on = ui.asm.core===id;
+    coresHtml += '<button class="part-card'+(on?" selected":"")+'" data-core="'+id+'"><div class="nm">'+CORES[id].name+'</div><div class="sm">所持 '+n+'　'+fmtBonus(CORES[id].stats)+'</div></button>';
+  });
+  coresHtml += '</div></div>';
+  coreBox.innerHTML = coresHtml;
+  coreBox.querySelectorAll("[data-core]").forEach(function(btn){
+    btn.addEventListener("click", function(){ ui.asm.core = btn.getAttribute("data-core"); renderAssemble(); });
+  });
+
+  const slots = $("assemble-slots");
   slots.innerHTML = "";
   ["head","arm","leg"].forEach(function(slot){
     const block = document.createElement("div");
     block.className = "slot-block";
-    const cur = getPart(slot, state.parts[slot]);
     let cards = "";
     partIds(slot).forEach(function(id){
-      const p = PARTS[slot][id];
-      cards += '<button class="part-card'+(id===state.parts[slot]?" selected":"")+'" data-slot="'+slot+'" data-id="'+id+'">'+
-        '<div class="nm">'+p.name+'</div><div class="sm">'+fmtBonus(p.stats)+'</div></button>';
+      const equipped = ui.editId && activeForEdit()[slot]===id ? 1 : 0;
+      const n = partCount(slot,id) + equipped;
+      if (!n) return;
+      const p = getPart(slot,id);
+      cards += '<button class="part-card'+(ui.asm[slot]===id?" selected":"")+'" data-slot="'+slot+'" data-id="'+id+'">'+
+        '<div class="nm">'+p.name+'</div><div class="sm">所持 '+n+'　'+fmtBonus(p.stats)+'</div></button>';
     });
-    block.innerHTML = '<h3>'+PARTS[slot].label+'</h3>'+
-      '<p class="flavor">'+cur.desc+'</p>'+
-      '<div class="part-row">'+cards+'</div>';
+    if (!cards) cards = '<p class="flavor">この部位の予備パーツがない。</p>';
+    block.innerHTML = '<h3>'+PARTS[slot].label+'</h3><div class="part-row">'+cards+'</div>';
     slots.appendChild(block);
   });
   slots.querySelectorAll(".part-card").forEach(function(btn){
     btn.addEventListener("click", function(){
-      state.parts[btn.getAttribute("data-slot")] = btn.getAttribute("data-id");
-      renderCraft();
+      ui.asm[btn.getAttribute("data-slot")] = btn.getAttribute("data-id");
+      renderAssemble();
     });
   });
-  paintCraft();
+  $("btn-assemble-ok").disabled = !asmReady();
+}
+
+function activeForEdit(){
+  return game.chimeras.find(function(c){ return c.id===ui.editId; });
+}
+
+function commitAssemble(){
+  if (!asmReady()){ toast("コアと3パーツを選んでください"); return; }
+  if (ui.editId){
+    const ch = activeForEdit();
+    if (ch.core !== ui.asm.core && coreCount(ui.asm.core)<1){ toast("そのコアが足りない"); return; }
+    if (["head","arm","leg"].some(function(k){ return ch[k]!==ui.asm[k] && partCount(k, ui.asm[k])<1; })){
+      toast("そのパーツが足りない"); return;
+    }
+    if (ch.core !== ui.asm.core){ addCore(ch.core, 1); addCore(ui.asm.core, -1); ch.core = ui.asm.core; }
+    ["head","arm","leg"].forEach(function(k){
+      if (ch[k] !== ui.asm[k]){ addPart(k, ch[k], 1); addPart(k, ui.asm[k], -1); ch[k] = ui.asm[k]; }
+    });
+    saveGame();
+    toast(ch.name+"のパーツを付け替えた");
+    showScreen("party");
+    return;
+  }
+  if (coreCount(ui.asm.core)<1){ toast("コアが足りない"); return; }
+  if (partCount("head",ui.asm.head)<1 || partCount("arm",ui.asm.arm)<1 || partCount("leg",ui.asm.leg)<1){
+    toast("パーツが足りない"); return;
+  }
+  addCore(ui.asm.core, -1);
+  addPart("head", ui.asm.head, -1);
+  addPart("arm", ui.asm.arm, -1);
+  addPart("leg", ui.asm.leg, -1);
+  const ch = {
+    id: game.nextId++,
+    name: makeName(ui.asm.core),
+    core: ui.asm.core, head: ui.asm.head, arm: ui.asm.arm, leg: ui.asm.leg,
+    program: DEFAULT_PROGRAM.map(function(r){ return { cond:r.cond, act:r.act }; })
+  };
+  game.chimeras.push(ch);
+  game.activeId = ch.id;
+  discoverCore(ch.core);
+  saveGame();
+  toast(ch.name+"を組み上げた");
+  showScreen("party");
+}
+
+function renderCraft(){
+  renderMats($("craft-mats"));
+  $("tab-parts").classList.toggle("on", ui.craftTab==="parts");
+  $("tab-cores").classList.toggle("on", ui.craftTab==="cores");
+  const list = $("recipe-list");
+  list.innerHTML = "";
+  const recs = RECIPES.filter(function(r){ return ui.craftTab==="parts" ? r.typ==="part" : r.typ==="core"; });
+  recs.forEach(function(r){
+    const btn = document.createElement("button");
+    btn.className = "list-card";
+    let title, desc, owned;
+    if (r.typ==="part"){
+      const p = getPart(r.slot, r.id);
+      title = p.name;
+      desc = p.desc+"　"+fmtBonus(p.stats);
+      owned = "所持 "+partCount(r.slot, r.id);
+      btn.setAttribute("data-craft", "part:"+r.slot+":"+r.id);
+    } else {
+      const c = CORES[r.id];
+      title = c.name;
+      desc = c.desc+"　"+fmtBonus(c.stats);
+      owned = "所持 "+coreCount(r.id);
+      btn.setAttribute("data-craft", "core:"+r.id);
+    }
+    const ok = canPay(r.mats);
+    btn.innerHTML = '<div class="nm">'+title+'<span class="owned">'+owned+'</span></div>'+
+      '<div class="sm">'+desc+'</div><div class="recipe-cost">'+(ok?"":"不足　")+costText(r.mats)+'</div>';
+    if (!ok) btn.style.opacity = ".7";
+    btn.addEventListener("click", function(){ tryCraft(r); });
+    list.appendChild(btn);
+  });
+}
+
+function tryCraft(r){
+  if (!canPay(r.mats)){ toast("素材が足りない"); return; }
+  pay(r.mats);
+  if (r.typ==="part"){
+    addPart(r.slot, r.id, 1);
+    toast(getPart(r.slot,r.id).name+"を錬成した");
+  } else {
+    addCore(r.id, 1);
+    toast(CORES[r.id].name+"を錬成した");
+  }
+  saveGame();
+  renderCraft();
+}
+
+function setDefaultInherit(a,b){
+  ["head","arm","leg"].forEach(function(slot){
+    const sa = getPart(slot, a[slot]).stats;
+    const sb = getPart(slot, b[slot]).stats;
+    const score = function(s){ return s.atk + s.def + s.spd + s.mag + s.hp * 0.2; };
+    ui.inherit[slot] = score(sb) > score(sa) ? "b" : "a";
+  });
+}
+
+function renderFusion(){
+  function fill(boxId, selected, setter, other){
+    const box = $(boxId);
+    box.innerHTML = "";
+    game.chimeras.forEach(function(ch){
+      const btn = document.createElement("button");
+      btn.className = "list-card"+(selected===ch.id?" selected":"");
+      if (other===ch.id) btn.style.opacity=".45";
+      btn.innerHTML = '<div class="nm">'+ch.name+'</div><div class="sm">'+CORES[ch.core].short+'／'+getPart("head",ch.head).name.replace(/の.*$/,"")+'</div>';
+      btn.addEventListener("click", function(){
+        if (other===ch.id) return;
+        setter(ch.id);
+        const aa = game.chimeras.find(function(c){ return c.id===ui.fuseA; });
+        const bb = game.chimeras.find(function(c){ return c.id===ui.fuseB; });
+        if (aa && bb) setDefaultInherit(aa, bb);
+        renderFusion();
+      });
+      box.appendChild(btn);
+    });
+    if (!game.chimeras.length) box.innerHTML = '<p class="flavor">キメラがいない</p>';
+  }
+  fill("fuse-a-list", ui.fuseA, function(id){ ui.fuseA=id; }, ui.fuseB);
+  fill("fuse-b-list", ui.fuseB, function(id){ ui.fuseB=id; }, ui.fuseA);
+
+  const a = game.chimeras.find(function(c){ return c.id===ui.fuseA; });
+  const b = game.chimeras.find(function(c){ return c.id===ui.fuseB; });
+  const wrap = $("fuse-preview-wrap");
+  const okBtn = $("btn-fuse-ok");
+  if (!a || !b || a.id===b.id){
+    wrap.style.display = "none";
+    okBtn.disabled = true;
+    return;
+  }
+  wrap.style.display = "block";
+  const result = previewFused(a,b);
+  $("fuse-result-name").textContent = result.name;
+  $("fuse-result-core").textContent = CORES[result.core].name+"（ランク"+CORES[result.core].rank+"）　"+CORES[result.core].desc;
+  renderStatGrid($("fuse-result-stats"), totalStats(result));
+  paintFusion(result);
+
+  const inh = $("fuse-inherit");
+  inh.innerHTML = "";
+  ["head","arm","leg"].forEach(function(slot){
+    const row = document.createElement("div");
+    row.className = "inherit-row";
+    const pa = getPart(slot, a[slot]);
+    const pb = getPart(slot, b[slot]);
+    row.innerHTML = '<div class="lab">'+PARTS[slot].label+'</div>';
+    const ba = document.createElement("button");
+    ba.className = "part-card"+(ui.inherit[slot]==="a"?" selected":"");
+    ba.innerHTML = '<div class="nm">A '+pa.name+'</div>';
+    ba.addEventListener("click", function(){ ui.inherit[slot]="a"; renderFusion(); });
+    const bb = document.createElement("button");
+    bb.className = "part-card"+(ui.inherit[slot]==="b"?" selected":"");
+    bb.innerHTML = '<div class="nm">B '+pb.name+'</div>';
+    bb.addEventListener("click", function(){ ui.inherit[slot]="b"; renderFusion(); });
+    row.appendChild(ba); row.appendChild(bb);
+    inh.appendChild(row);
+  });
+  okBtn.disabled = false;
+}
+
+function previewFused(a,b){
+  const core = fuseCoreId(a.core, b.core);
+  const ch = {
+    name: CORES[core].short + "（予告）",
+    core: core,
+    head: ui.inherit.head==="b" ? b.head : a.head,
+    arm:  ui.inherit.arm==="b" ? b.arm : a.arm,
+    leg:  ui.inherit.leg==="b" ? b.leg : a.leg
+  };
+  return ch;
+}
+
+function commitFusion(){
+  const a = game.chimeras.find(function(c){ return c.id===ui.fuseA; });
+  const b = game.chimeras.find(function(c){ return c.id===ui.fuseB; });
+  if (!a||!b||a.id===b.id) return;
+  if (!confirm(a.name+"と"+b.name+"を合体させますか？　2体は消えます。")) return;
+  const prev = previewFused(a,b);
+  const ch = {
+    id: game.nextId++,
+    name: makeName(prev.core),
+    core: prev.core, head: prev.head, arm: prev.arm, leg: prev.leg,
+    program: a.program.map(function(r){ return { cond:r.cond, act:r.act }; })
+  };
+  game.chimeras = game.chimeras.filter(function(c){ return c.id!==a.id && c.id!==b.id; });
+  game.chimeras.push(ch);
+  game.activeId = ch.id;
+  discoverCore(ch.core);
+  ui.fuseA = null; ui.fuseB = null;
+  saveGame();
+  toast(ch.name+"が誕生した（"+CORES[ch.core].name+"）");
+  showScreen("hub");
+}
+
+function renderDex(){
+  const coreIds = Object.keys(CORES);
+  const partAll = [];
+  ["head","arm","leg"].forEach(function(slot){
+    partIds(slot).forEach(function(id){ partAll.push({slot:slot, id:id}); });
+  });
+  const matIds = Object.keys(MATS);
+  const cHave = coreIds.filter(function(id){ return game.dex.cores[id]; }).length;
+  const pHave = partAll.filter(function(p){ return game.dex.parts[p.slot+":"+p.id]; }).length;
+  const mHave = matIds.filter(function(id){ return game.dex.mats[id]; }).length;
+  const tot = coreIds.length + partAll.length + matIds.length;
+  const have = cHave + pHave + mHave;
+  const pct = Math.round(have/tot*100);
+  let html = '<div class="pct">収集率 '+have+' / '+tot+'（'+pct+'%）</div>';
+  html += '<div class="dex-sec"><h3>コア　'+cHave+' / '+coreIds.length+'</h3>';
+  coreIds.forEach(function(id){
+    const on = game.dex.cores[id];
+    html += '<div class="dex-item'+(on?" have":"")+'"><span>'+(on?CORES[id].name:"？？？")+'</span><span>'+(on?("ランク"+CORES[id].rank):"未入手")+'</span></div>';
+  });
+  html += '</div><div class="dex-sec"><h3>パーツ　'+pHave+' / '+partAll.length+'</h3>';
+  partAll.forEach(function(p){
+    const on = game.dex.parts[p.slot+":"+p.id];
+    const part = getPart(p.slot,p.id);
+    html += '<div class="dex-item'+(on?" have":"")+'"><span>'+(on?part.name:"？？？")+'</span><span>'+(on?PARTS[p.slot].label:"未入手")+'</span></div>';
+  });
+  html += '</div><div class="dex-sec"><h3>素材　'+mHave+' / '+matIds.length+'</h3>';
+  matIds.forEach(function(id){
+    const on = game.dex.mats[id];
+    html += '<div class="dex-item'+(on?" have":"")+'"><span>'+(on?MATS[id].name:"？？？")+'</span><span>'+(on?("所持 "+matCount(id)):"未入手")+'</span></div>';
+  });
+  html += '</div>';
+  $("dex-body").innerHTML = html;
 }
 
 function renderProgram(){
-  const skill = signatureSkill();
+  const ch = activeChimera();
+  if (!ch){ showScreen("hub"); return; }
+  const skill = signatureSkill(ch);
   const box = $("gambits");
   box.innerHTML = "";
   for (let i=0;i<3;i++){
-    const row = state.program[i];
+    const row = ch.program[i];
     const div = document.createElement("div");
     div.className = "gambit";
     const condOpts = CONDITIONS.map(function(c){
@@ -720,10 +1615,16 @@ function renderProgram(){
       else if (act==="poison") note.textContent = "魔力を消費して敵に毒を付与する";
       else note.textContent = "";
     };
-    div.querySelector(".cond").addEventListener("change", function(e){ state.program[i].cond = e.target.value; });
-    div.querySelector(".act").addEventListener("change", function(e){ state.program[i].act = e.target.value; updateNote(); });
+    div.querySelector(".cond").addEventListener("change", function(e){ ch.program[i].cond = e.target.value; saveGame(); });
+    div.querySelector(".act").addEventListener("change", function(e){ ch.program[i].act = e.target.value; saveGame(); updateNote(); });
     updateNote();
     box.appendChild(div);
+  }
+  const btn = $("btn-to-battle");
+  if (ui.programReturn==="party"){
+    btn.textContent = "編成に戻る";
+  } else {
+    btn.textContent = "戦闘開始";
   }
 }
 
@@ -743,17 +1644,23 @@ function makeUnit(name, stats, isPlayer){
 }
 
 function startBattle(){
-  const st = totalStats();
-  state.battle = {
-    player: makeUnit("錬成キメラ", st, true),
-    enemy: makeUnit(ENEMY_BASE.name, Object.assign({}, ENEMY_BASE.stats), false),
-    over:false, winner:null,
-    lastTick:0
+  const ch = activeChimera();
+  const en = ENEMIES[ui.enemyId];
+  if (!ch || !en) return;
+  const st = totalStats(ch);
+  battle = {
+    player: makeUnit(ch.name, st, true),
+    enemy: makeUnit(en.name, Object.assign({}, en.stats), false),
+    enemyId: en.id,
+    over:false, winner:null
   };
+  ui.lastDrops = [];
   $("result").className = "";
-  $("result").classList.remove("show","win","lose");
+  $("result-drops").textContent = "";
+  $("enemy-name").textContent = en.name;
+  $("player-name").textContent = ch.name;
   $("log").innerHTML = "";
-  log("sys", "野良キメラが現れた！　行動プログラムで自動戦闘を開始する。");
+  log("sys", en.name+"が現れた！　行動プログラムで自動戦闘を開始する。");
   showScreen("battle");
   paintBattle();
   updateBars();
@@ -783,18 +1690,14 @@ function dmgOf(atk, def, mul){
 }
 
 function applyDamage(foe, amount){
-  if (foe.guarding){
-    amount = Math.max(1, Math.floor(amount * 0.4));
-  }
+  if (foe.guarding) amount = Math.max(1, Math.floor(amount * 0.4));
   foe.hp = Math.max(0, foe.hp - amount);
-  if (foe.isPlayer){ state.anim.playerFlash = 8; state.anim.player="hurt"; }
-  else { state.anim.enemyFlash = 8; state.anim.enemy="hurt"; }
+  if (foe.isPlayer){ anim.playerFlash = 8; anim.player="hurt"; }
+  else { anim.enemyFlash = 8; anim.enemy="hurt"; }
   return amount;
 }
 
-function applyPoison(foe, turns){
-  foe.poison = Math.max(foe.poison, turns||4);
-}
+function applyPoison(foe, turns){ foe.poison = Math.max(foe.poison, turns||4); }
 
 function trySpend(self, cost){
   if (self.mp < cost) return false;
@@ -805,8 +1708,8 @@ function trySpend(self, cost){
 function execAction(self, foe, act, lineNo){
   const prefix = self.isPlayer && lineNo ? ("行"+lineNo+" → ") : (self.name+"の");
   const lungeDir = self.isPlayer ? 6 : -6;
-  if (self.isPlayer) state.anim.playerLunge = lungeDir;
-  else state.anim.enemyLunge = lungeDir;
+  if (self.isPlayer) anim.playerLunge = lungeDir;
+  else anim.enemyLunge = lungeDir;
 
   if (act==="heal"){
     if (!trySpend(self, 12)){
@@ -836,7 +1739,7 @@ function execAction(self, foe, act, lineNo){
     return;
   }
   if (act==="skill"){
-    const sk = self.isPlayer ? signatureSkill() : { id:"scratch", name:"乱れ噛み", typ:"atk", mul:1.35, cost:8, poison:Math.random()<0.35 };
+    const sk = self.isPlayer ? signatureSkill(activeChimera()) : enemySkill();
     if (!trySpend(self, sk.cost||0)){
       log(self.isPlayer?"me":"foe", prefix+"パーツ技…しかし魔力不足！　通常攻撃に切り替えた。");
       return execAction(self, foe, "attack", null);
@@ -850,68 +1753,90 @@ function execAction(self, foe, act, lineNo){
     log(self.isPlayer?"me":"foe", msg);
     return;
   }
-  // attack
   const dealt = applyDamage(foe, dmgOf(self.atk, foe.def, 1));
   log(self.isPlayer?"me":"foe", prefix+"通常攻撃！　"+dealt+"ダメージ。");
 }
 
+function enemySkill(){
+  const id = battle && battle.enemyId;
+  if (id==="wolf") return { id:"bite", name:"牙連撃", typ:"atk", mul:1.45, cost:8 };
+  if (id==="toxicshell") return { id:"spit", name:"毒棘", typ:"atk", mul:1.2, cost:8, poison:true };
+  if (id==="abyss") return { id:"wave", name:"深淵波", typ:"mag", mul:1.55, cost:10 };
+  return { id:"scratch", name:"乱れ噛み", typ:"atk", mul:1.35, cost:8, poison:Math.random()<0.35 };
+}
+
 function pickPlayerAction(player, enemy){
-  for (let i=0;i<state.program.length;i++){
-    const row = state.program[i];
-    if (condOk(row.cond, player, enemy)){
-      return { act: row.act, line: i+1 };
-    }
+  const ch = activeChimera();
+  const prog = (ch && ch.program) || DEFAULT_PROGRAM;
+  for (let i=0;i<prog.length;i++){
+    const row = prog[i];
+    if (condOk(row.cond, player, enemy)) return { act: row.act, line: i+1 };
   }
   return { act:"attack", line: null };
 }
 
 function pickEnemyAction(enemy, player){
-  if (enemy.hp / enemy.maxHp < 0.3 && enemy.mp >= 12 && Math.random() < 0.7){
-    return "heal";
-  }
-  if (player.poison <= 0 && enemy.mp >= 8 && Math.random() < 0.4){
-    return "poison";
-  }
-  if (Math.random() < 0.18) return "skill";
-  if (Math.random() < 0.12) return "guard";
+  const id = battle.enemyId;
+  if (enemy.hp / enemy.maxHp < 0.3 && enemy.mp >= 12 && Math.random() < (id==="abyss"?0.8:0.7)) return "heal";
+  if (player.poison <= 0 && enemy.mp >= 8 && Math.random() < (id==="toxicshell"?0.55:0.35)) return "poison";
+  if (Math.random() < (id==="abyss"?0.3:0.18)) return "skill";
+  if (Math.random() < 0.1) return "guard";
   return "attack";
 }
 
 function checkEnd(){
-  const b = state.battle;
-  if (!b || b.over) return;
-  if (b.enemy.hp <= 0){ endBattle(true); }
-  else if (b.player.hp <= 0){ endBattle(false); }
+  if (!battle || battle.over) return;
+  if (battle.enemy.hp <= 0) endBattle(true);
+  else if (battle.player.hp <= 0) endBattle(false);
+}
+
+function rollDrops(enemy){
+  const got = [];
+  enemy.drops.forEach(function(d){
+    if (Math.random() < d.p){
+      const n = d.n[0] + Math.floor(Math.random() * (d.n[1]-d.n[0]+1));
+      if (n>0){ addMat(d.id, n); got.push({ id:d.id, n:n }); }
+    }
+  });
+  return got;
 }
 
 function endBattle(win){
-  const b = state.battle;
-  b.over = true;
-  b.winner = win ? "player" : "enemy";
+  battle.over = true;
+  battle.winner = win ? "player" : "enemy";
+  const en = ENEMIES[battle.enemyId];
   if (win){
-    log("sys", "勝利！　野良キメラを退けた。");
+    const got = rollDrops(en);
+    ui.lastDrops = got;
+    game.wins[en.id] = (game.wins[en.id]||0) + 1;
+    const dropText = got.length ? got.map(function(g){ return MATS[g.id].name+" ×"+g.n; }).join("、") : "なし";
+    log("sys", "勝利！　"+en.name+"を退けた。");
     $("result-title").textContent = "勝利！";
-    $("result-msg").textContent = "錬成したキメラが野良キメラを打ち倒した。組み直して別の組み合わせも試してみよう。";
+    $("result-msg").textContent = en.name+"を打ち倒した。";
+    $("result-drops").textContent = "入手： "+dropText;
     $("result").className = "show win";
   } else {
+    ui.lastDrops = [];
     log("sys", "敗北…　キメラは力尽きた。");
     $("result-title").textContent = "敗北…";
-    $("result-msg").textContent = "パーツの配分や行動プログラムを組み直して、再戦してみよう。";
+    $("result-msg").textContent = "育成し直してから再挑戦しよう。素材は得られなかった。";
+    $("result-drops").textContent = "";
     $("result").className = "show lose";
   }
+  saveGame();
   updateBars();
 }
 
 function unitTick(self, foe){
   if (self.poison > 0){
-    const pd = 6 + Math.floor((self.maxHp > 100 ? 2 : 0));
+    const pd = 6 + (self.maxHp > 150 ? 3 : 0);
     self.hp = Math.max(0, self.hp - pd);
     self.poison -= 1;
     log(self.isPlayer?"me":"foe", self.name+"は毒で"+pd+"ダメージ！"+(self.poison<=0?"　毒が切れた。":""));
-    if (self.isPlayer){ state.anim.playerFlash = 6; } else { state.anim.enemyFlash = 6; }
+    if (self.isPlayer) anim.playerFlash = 6; else anim.enemyFlash = 6;
     updateBars();
     checkEnd();
-    if (state.battle.over) return;
+    if (battle.over) return;
   }
   self.guarding = false;
   if (self.isPlayer){
@@ -925,28 +1850,28 @@ function unitTick(self, foe){
 }
 
 function updateBars(){
-  const b = state.battle;
-  if (!b) return;
+  if (!battle) return;
   const set = function(idBar, idText, cur, max){
     $(idBar).style.width = Math.max(0, Math.round(cur/max*100)) + "%";
     if (idText) $(idText).textContent = cur + " / " + max;
   };
-  set("player-hp","player-hp-text", b.player.hp, b.player.maxHp);
-  set("player-mp", null, b.player.mp, Math.max(1,b.player.maxMp));
-  set("enemy-hp","enemy-hp-text", b.enemy.hp, b.enemy.maxHp);
-  $("player-atb").style.width = Math.min(100, b.player.atb) + "%";
-  $("enemy-atb").style.width = Math.min(100, b.enemy.atb) + "%";
-  $("player-tags").textContent = (b.player.poison>0?"毒 "+"残り"+b.player.poison+"　":"") + (b.player.guarding?"防御中":"");
-  $("enemy-tags").textContent = (b.enemy.poison>0?"毒 "+"残り"+b.enemy.poison+"　":"") + (b.enemy.guarding?"防御中":"");
+  set("player-hp","player-hp-text", battle.player.hp, battle.player.maxHp);
+  set("player-mp", null, battle.player.mp, Math.max(1,battle.player.maxMp));
+  set("enemy-hp","enemy-hp-text", battle.enemy.hp, battle.enemy.maxHp);
+  $("player-atb").style.width = Math.min(100, battle.player.atb) + "%";
+  $("enemy-atb").style.width = Math.min(100, battle.enemy.atb) + "%";
+  $("player-tags").textContent = (battle.player.poison>0?"毒 "+"残り"+battle.player.poison+"　":"") + (battle.player.guarding?"防御中":"");
+  $("enemy-tags").textContent = (battle.enemy.poison>0?"毒 "+"残り"+battle.enemy.poison+"　":"") + (battle.enemy.guarding?"防御中":"");
 }
 
 /* ======================================================================
- * ANIMATION / PAINT
+ * PAINT
  * ====================================================================== */
 const canvases = {};
 function ctxOf(id){
   if (!canvases[id]){
     const c = $(id);
+    if (!c) return null;
     const cx = c.getContext("2d");
     cx.imageSmoothingEnabled = false;
     canvases[id] = cx;
@@ -954,42 +1879,43 @@ function ctxOf(id){
   return canvases[id];
 }
 
+function titleParts(){
+  const ch = (game && activeChimera()) || { core:"witchheart", head:"wolf", arm:"snake", leg:"bat" };
+  return drawPartsOf(ch);
+}
+
 function paintTitle(){
-  const ctx = ctxOf("title-canvas");
-  const bob = (Math.sin(state.anim.t / 20) > 0) ? 0 : 2;
-  composeChimera(ctx, state.parts, { bob:bob });
+  const ctx = ctxOf("title-canvas"); if (!ctx) return;
+  const bob = (Math.sin(anim.t / 20) > 0) ? 0 : 2;
+  composeChimera(ctx, titleParts(), { bob:bob });
 }
-
-function paintCraft(){
-  const ctx = ctxOf("craft-canvas");
-  const bob = (Math.sin(state.anim.t / 18) > 0) ? 0 : 2;
-  composeChimera(ctx, state.parts, { bob:bob });
+function paintHub(){
+  const ctx = ctxOf("hub-canvas"); if (!ctx) return;
+  const ch = activeChimera(); if (!ch){ ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height); return; }
+  const bob = (Math.sin(anim.t / 18) > 0) ? 0 : 2;
+  composeChimera(ctx, drawPartsOf(ch), { bob:bob });
 }
-
+function paintAssemble(){
+  const ctx = ctxOf("assemble-canvas"); if (!ctx) return;
+  const preview = { core:ui.asm.core||"witchheart", head:ui.asm.head||"owl", arm:ui.asm.arm||"shell", leg:ui.asm.leg||"goat" };
+  const bob = (Math.sin(anim.t / 18) > 0) ? 0 : 2;
+  composeChimera(ctx, drawPartsOf(preview), { bob:bob });
+}
+function paintFusion(ch){
+  const ctx = ctxOf("fusion-canvas"); if (!ctx || !ch) return;
+  const bob = (Math.sin(anim.t / 18) > 0) ? 0 : 2;
+  composeChimera(ctx, drawPartsOf(ch), { bob:bob });
+}
 function paintBattle(){
-  if (!state.battle) return;
-  const bobP = state.anim.player==="idle" && (Math.sin(state.anim.t / 18) > 0) ? 0 : (state.anim.player==="idle"?2:0);
-  const bobE = state.anim.enemy==="idle" && (Math.sin(state.anim.t / 16 + 1) > 0) ? 0 : (state.anim.enemy==="idle"?2:0);
-  const pOpt = {
-    bob: bobP,
-    lunge: state.anim.playerLunge,
-    flash: state.anim.playerFlash>0,
-    shake: state.anim.playerFlash>0 ? 1 : 0
-  };
-  const eOpt = {
-    bob: bobE,
-    lunge: state.anim.enemyLunge,
-    flash: state.anim.enemyFlash>0,
-    shake: state.anim.enemyFlash>0 ? 1 : 0
-  };
-  composeChimera(ctxOf("player-canvas"), state.parts, pOpt);
-  const ectx = ctxOf("enemy-canvas");
-  ectx.clearRect(0,0,SPRITE_SIZE,SPRITE_SIZE);
-  ectx.save();
-  ectx.translate(0, bobE + 0);
-  if (eOpt.lunge) ectx.translate(eOpt.lunge, 0);
-  drawSprite(ectx, "enemy_stray", 0, 0, eOpt);
-  ectx.restore();
+  if (!battle) return;
+  const ch = activeChimera();
+  const en = ENEMIES[battle.enemyId];
+  const bobP = anim.player==="idle" && (Math.sin(anim.t / 18) > 0) ? 0 : (anim.player==="idle"?2:0);
+  const bobE = anim.enemy==="idle" && (Math.sin(anim.t / 16 + 1) > 0) ? 0 : (anim.enemy==="idle"?2:0);
+  const pOpt = { bob:bobP, lunge:anim.playerLunge, flash:anim.playerFlash>0, shake:anim.playerFlash>0?1:0 };
+  const eOpt = { bob:bobE, lunge:anim.enemyLunge, flash:anim.enemyFlash>0, shake:anim.enemyFlash>0?1:0 };
+  if (ch) composeChimera(ctxOf("player-canvas"), drawPartsOf(ch), pOpt);
+  drawEnemySprite(ctxOf("enemy-canvas"), en.sprite, eOpt);
 }
 
 let lastTs = 0;
@@ -997,33 +1923,35 @@ function frame(ts){
   requestAnimationFrame(frame);
   const dt = lastTs ? Math.min(50, ts-lastTs) : 16;
   lastTs = ts;
-  state.anim.t += dt / 16;
-  if (state.anim.playerLunge) state.anim.playerLunge *= 0.7;
-  if (state.anim.enemyLunge) state.anim.enemyLunge *= 0.7;
-  if (Math.abs(state.anim.playerLunge)<0.4) state.anim.playerLunge = 0;
-  if (Math.abs(state.anim.enemyLunge)<0.4) state.anim.enemyLunge = 0;
-  if (state.anim.playerFlash>0) state.anim.playerFlash--;
-  if (state.anim.enemyFlash>0) state.anim.enemyFlash--;
-  if (state.anim.playerFlash===0 && state.anim.player==="hurt") state.anim.player="idle";
-  if (state.anim.enemyFlash===0 && state.anim.enemy==="hurt") state.anim.enemy="idle";
+  anim.t += dt / 16;
+  if (anim.playerLunge) anim.playerLunge *= 0.7;
+  if (anim.enemyLunge) anim.enemyLunge *= 0.7;
+  if (Math.abs(anim.playerLunge)<0.4) anim.playerLunge = 0;
+  if (Math.abs(anim.enemyLunge)<0.4) anim.enemyLunge = 0;
+  if (anim.playerFlash>0) anim.playerFlash--;
+  if (anim.enemyFlash>0) anim.enemyFlash--;
+  if (anim.playerFlash===0 && anim.player==="hurt") anim.player="idle";
+  if (anim.enemyFlash===0 && anim.enemy==="hurt") anim.enemy="idle";
 
-  if (state.screen==="title") paintTitle();
-  else if (state.screen==="craft" || state.screen==="program") paintCraft();
-  else if (state.screen==="battle"){
-    const b = state.battle;
-    if (b && !b.over){
-      // ATB: SPD が高いほど早く満タン（おおよそ 1.2〜2.6 秒）
-      const step = dt / 16;
-      b.player.atb += (0.42 + b.player.spd * 0.028) * step;
-      b.enemy.atb  += (0.42 + b.enemy.spd  * 0.028) * step;
-      if (b.player.atb >= 100 && b.enemy.atb >= 100){
-        // 同時満タンは速度優先、同値ならプレイヤー
-        if (b.player.spd >= b.enemy.spd){ b.player.atb = 0; unitTick(b.player, b.enemy); }
-        else { b.enemy.atb = 0; unitTick(b.enemy, b.player); }
-      } else if (b.player.atb >= 100){ b.player.atb = 0; unitTick(b.player, b.enemy); }
-      else if (b.enemy.atb >= 100){ b.enemy.atb = 0; unitTick(b.enemy, b.player); }
-      $("player-atb").style.width = Math.min(100, b.player.atb) + "%";
-      $("enemy-atb").style.width = Math.min(100, b.enemy.atb) + "%";
+  if (ui.screen==="title") paintTitle();
+  else if (ui.screen==="hub") paintHub();
+  else if (ui.screen==="assemble") paintAssemble();
+  else if (ui.screen==="fusion" && ui.fuseA && ui.fuseB){
+    const a = game.chimeras.find(function(c){ return c.id===ui.fuseA; });
+    const b = game.chimeras.find(function(c){ return c.id===ui.fuseB; });
+    if (a&&b) paintFusion(previewFused(a,b));
+  } else if (ui.screen==="battle"){
+    if (battle && !battle.over){
+      const step = dt / 16 * (typeof ui.atbMul==='number' ? ui.atbMul : 1);
+      battle.player.atb += (0.42 + battle.player.spd * 0.028) * step;
+      battle.enemy.atb  += (0.42 + battle.enemy.spd  * 0.028) * step;
+      if (battle.player.atb >= 100 && battle.enemy.atb >= 100){
+        if (battle.player.spd >= battle.enemy.spd){ battle.player.atb = 0; unitTick(battle.player, battle.enemy); }
+        else { battle.enemy.atb = 0; unitTick(battle.enemy, battle.player); }
+      } else if (battle.player.atb >= 100){ battle.player.atb = 0; unitTick(battle.player, battle.enemy); }
+      else if (battle.enemy.atb >= 100){ battle.enemy.atb = 0; unitTick(battle.enemy, battle.player); }
+      $("player-atb").style.width = Math.min(100, battle.player.atb) + "%";
+      $("enemy-atb").style.width = Math.min(100, battle.enemy.atb) + "%";
     }
     paintBattle();
   }
@@ -1032,34 +1960,72 @@ function frame(ts){
 /* ======================================================================
  * WIRING
  * ====================================================================== */
-$("btn-start").addEventListener("click", function(){ showScreen("craft"); });
-$("craft-back").addEventListener("click", function(){ showScreen("title"); });
-$("btn-to-program").addEventListener("click", function(){ showScreen("program"); });
-$("prog-back").addEventListener("click", function(){ showScreen("craft"); });
-$("btn-to-battle").addEventListener("click", function(){ startBattle(); });
+$("btn-start").addEventListener("click", function(){ showScreen("hub"); });
+$("btn-sortie").addEventListener("click", function(){ showScreen("sortie"); });
+$("sortie-back").addEventListener("click", function(){ showScreen("hub"); });
+$("btn-party").addEventListener("click", function(){ showScreen("party"); });
+$("party-back").addEventListener("click", function(){ showScreen("hub"); });
+$("btn-new-chimera").addEventListener("click", function(){ startAssemble(null); });
+$("btn-party-program").addEventListener("click", function(){
+  if (!activeChimera()){ toast("キメラがいない"); return; }
+  ui.programReturn = "party";
+  showScreen("program");
+});
+$("assemble-back").addEventListener("click", function(){ showScreen("party"); });
+$("btn-assemble-ok").addEventListener("click", function(){
+  commitAssemble();
+});
+$("btn-craft").addEventListener("click", function(){ showScreen("craft"); });
+$("craft-back").addEventListener("click", function(){ showScreen("hub"); });
+$("tab-parts").addEventListener("click", function(){ ui.craftTab="parts"; renderCraft(); });
+$("tab-cores").addEventListener("click", function(){ ui.craftTab="cores"; renderCraft(); });
+$("btn-fusion").addEventListener("click", function(){ showScreen("fusion"); });
+$("fusion-back").addEventListener("click", function(){ showScreen("hub"); });
+$("btn-fuse-ok").addEventListener("click", function(){ commitFusion(); });
+$("btn-dex").addEventListener("click", function(){ showScreen("dex"); });
+$("dex-back").addEventListener("click", function(){ showScreen("hub"); });
+$("prog-back").addEventListener("click", function(){
+  showScreen(ui.programReturn==="party" ? "party" : "sortie");
+});
+$("btn-to-battle").addEventListener("click", function(){
+  if (ui.programReturn==="party"){ showScreen("party"); return; }
+  startBattle();
+});
 $("btn-rematch").addEventListener("click", function(){ startBattle(); });
-$("btn-rebuild").addEventListener("click", function(){ showScreen("craft"); });
+$("btn-to-hub").addEventListener("click", function(){ showScreen("hub"); });
+$("btn-reset").addEventListener("click", function(){
+  if (!confirm("すべてのセーブを消して最初からやり直しますか？")) return;
+  resetGame();
+  ui.fuseA = ui.fuseB = null;
+  toast("セーブをリセットした");
+  showScreen("hub");
+});
 
-// スクリーンショット／検証用フック
 window.__PROTO__ = {
   show: showScreen,
   startBattle: startBattle,
-  state: state,
   SPRITE_SIZE: SPRITE_SIZE,
+  CANVAS_H: CANVAS_H,
   loadSpriteImages: loadSpriteImages,
   totalStats: totalStats,
   spriteIds: SPRITE_IDS,
   spriteImages: SPRITE_IMAGES,
-  spritesReady: function(){ return spritesLoadSettled; }
+  spritesReady: function(){ return spritesLoadSettled; },
+  game: function(){ return game; },
+  saveGame: saveGame,
+  resetGame: resetGame,
+  setAtbMul: function(n){ ui.atbMul = n; },
+  ui: ui
 };
 
+if (!loadGame()) game = freshGame();
 preloadGameSprites().then(function(){
-  if (state.screen==="title") paintTitle();
-  else if (state.screen==="craft" || state.screen==="program") paintCraft();
-  else if (state.screen==="battle") paintBattle();
+  if (ui.screen==="title") paintTitle();
+  else if (ui.screen==="hub") paintHub();
 });
 requestAnimationFrame(frame);
 })();
+
 </script>
 </body>
 </html>
